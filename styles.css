@@ -1,0 +1,145 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f3f8e9;
+  color: #233323;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page {
+  width: min(900px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 40px 0 56px;
+}
+
+.page-header {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.page-header h1 {
+  margin: 4px 0 10px;
+  color: #285d38;
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.page-header p {
+  margin: 0;
+  color: #526553;
+}
+
+.page-header .eyebrow {
+  color: #64864e;
+  font-size: 0.9rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.park-map {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.zone {
+  display: grid;
+  min-height: 130px;
+  place-items: center;
+  border: 3px solid rgba(35, 51, 35, 0.12);
+  border-radius: 18px;
+  color: #233323;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.zone:hover,
+.zone:focus-visible {
+  filter: brightness(1.05);
+  transform: translateY(-3px);
+}
+
+.zone:focus-visible,
+.back-link:focus-visible {
+  outline: 3px solid #285d38;
+  outline-offset: 3px;
+}
+
+.zone-meadow { background: #a9d77f; }
+.zone-beach { background: #f4d783; }
+.zone-iceberg { background: #a8ddec; }
+.zone-cavern { background: #c6b6df; }
+.zone-lava { background: #ef9a73; }
+.zone-haunted { background: #aaa5bd; }
+.zone-granite { background: #b6b8ad; }
+.zone-flower { background: #f0abc9; }
+
+.coming-soon,
+.status {
+  color: #526553;
+  text-align: center;
+}
+
+.coming-soon {
+  margin: 24px 0 0;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #285d38;
+  font-weight: bold;
+}
+
+.pokemon-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.pokemon-card {
+  min-height: 190px;
+  padding: 16px;
+  border: 2px solid #d5e5c7;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+}
+
+.pokemon-card img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.pokemon-card h2 {
+  margin: 8px 0 4px;
+  color: #285d38;
+  font-size: 1.1rem;
+  text-transform: capitalize;
+}
+
+.pokemon-card p {
+  margin: 0;
+  color: #526553;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+
+@media (max-width: 600px) {
+  .park-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .zone {
+    min-height: 110px;
+  }
+}
