@@ -13,10 +13,20 @@
     <header class="page-header">
       <p class="eyebrow">PokéPark Adventure</p>
       <h1>Meadow Zone</h1>
-      <p>Meet the Pokémon who call this grassy place home.</p>
+      <p>Click a Pokémon to hear its cry and make a new friend.</p>
     </header>
+    <p id="friend-count" class="friend-count" aria-live="polite">Friends: 0</p>
     <p id="status" class="status" role="status">Finding Meadow Pokémon...</p>
     <section id="pokemon-list" class="pokemon-list" aria-label="Meadow Pokémon"></section>
+    <aside id="pokemon-info" class="info-card" aria-label="Selected Pokémon" hidden>
+      <img id="info-sprite" src="" alt="">
+      <div>
+        <h2 id="info-name"></h2>
+        <p id="info-types"></p>
+        <button id="befriend-button" type="button">Befriend</button>
+      </div>
+    </aside>
+    <p id="interaction-status" class="interaction-status" role="status" aria-live="polite"></p>
   </main>
 </body>
 </html>
