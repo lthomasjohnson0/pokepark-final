@@ -31,6 +31,17 @@ function moveEveryone() {
   }
 }
 
+// ---------- Haunted Zone flashlight ----------
+
+function moveFlashlight(event) {
+  document.body.style.setProperty("--light-x", `${event.clientX}px`);
+  document.body.style.setProperty("--light-y", `${event.clientY}px`);
+}
+
+// "pointer" events work for both a mouse and a finger.
+document.addEventListener("pointermove", moveFlashlight);
+document.addEventListener("pointerdown", moveFlashlight);
+
 // ---------- Info card ----------
 
 function showCard(pokemon) {
@@ -184,6 +195,9 @@ async function loadZone() {
     if (!Object.hasOwn(zones, zoneName)) {
       throw new Error("That zone does not exist.");
     }
+
+    // This class gives the page its zone color, scenery, or darkness.
+    document.body.classList.add(`zone-${zoneName}`);
 
     const title = `${zoneName[0].toUpperCase()}${zoneName.slice(1)} Zone`;
     document.querySelector("#zone-title").textContent = title;

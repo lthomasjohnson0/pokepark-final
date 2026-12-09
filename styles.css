@@ -19,7 +19,7 @@ body {
   /* Thin stripes over white and sky blue, like the Wii menu. */
   background:
     repeating-linear-gradient(rgba(255, 255, 255, 0.5) 0 2px, transparent 2px 5px),
-    linear-gradient(#ffffff 35%, #aee4f8) fixed;
+    linear-gradient(#ffffff 35%, var(--zone-color, #aee4f8)) fixed;
   color: var(--ink);
   font-family: "M PLUS Rounded 1c", "Arial Rounded MT Bold", Arial, sans-serif;
   font-weight: 500;
@@ -272,15 +272,6 @@ button:focus-visible {
   font-weight: 800;
 }
 
-.coming-soon {
-  color: var(--ink-soft);
-  text-align: center;
-}
-
-.coming-soon {
-  margin: 24px 0 0;
-}
-
 /* ---------- Park map: zones look like Wii channels ---------- */
 .park-map {
   display: grid;
@@ -295,6 +286,7 @@ button:focus-visible {
   place-items: center;
   border: 6px solid #ffffff;
   border-radius: 28px;
+  background-color: var(--zone-color);
   background-image: var(--gloss);
   background-origin: border-box;
   box-shadow: 0 0 0 3px var(--edge), var(--shadow);
@@ -311,14 +303,15 @@ button:focus-visible {
   animation: pop 350ms ease;
 }
 
-.zone-meadow { background-color: #8fd65a; }
-.zone-beach { background-color: #ffd45c; }
-.zone-iceberg { background-color: #86daf5; }
-.zone-cavern { background-color: #bda2e6; }
-.zone-lava { background-color: #ff8f62; }
-.zone-haunted { background-color: #a39bc9; }
-.zone-granite { background-color: #b3bbc0; }
-.zone-flower { background-color: #ff9fca; }
+/* Each zone's color. The map tiles and the zone pages both use these. */
+.zone-meadow { --zone-color: #8fd65a; }
+.zone-beach { --zone-color: #ffd45c; }
+.zone-iceberg { --zone-color: #86daf5; }
+.zone-cavern { --zone-color: #bda2e6; }
+.zone-lava { --zone-color: #ff8f62; }
+.zone-haunted { --zone-color: #a39bc9; }
+.zone-granite { --zone-color: #b3bbc0; }
+.zone-flower { --zone-color: #ff9fca; }
 
 /* The Sky Pavilion is one wide tile under the zones. */
 .pavilion-tile {
@@ -425,7 +418,7 @@ button:focus-visible {
   overflow: hidden;
   border: 8px solid #ffffff;
   border-radius: 36px;
-  background: linear-gradient(#bdeeff, #d9f5b5 30%, #8fd65a);
+  background: linear-gradient(rgba(255, 255, 255, 0.6), transparent) var(--zone-color);
   box-shadow: 0 0 0 4px var(--edge), var(--shadow);
 }
 
@@ -567,6 +560,54 @@ button:focus-visible {
   font-size: 1.3rem;
   font-weight: 800;
   line-height: 1;
+}
+
+/* ---------- Meadow scenery ---------- */
+.zone-meadow .scene {
+  background: url("images/meadow.svg") center / cover;
+}
+
+/* ---------- Haunted Zone: a dark page with a flashlight ---------- */
+.darkness {
+  display: none;
+}
+
+.zone-haunted .darkness {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: block;
+  /* A clear circle around the pointer. zone.js updates --light-x and --light-y. */
+  background: radial-gradient(
+    circle at var(--light-x, 50%) var(--light-y, 60%),
+    rgba(255, 236, 150, 0.12) 60px,
+    rgba(9, 5, 26, 0.97) 150px
+  );
+  pointer-events: none;
+}
+
+body.zone-haunted,
+.zone-haunted .pokemon-character {
+  cursor: url("images/flashlight.svg") 4 4, pointer;
+}
+
+/* Keep the title and buttons above the darkness so they can be read. */
+.zone-haunted .top-bar,
+.zone-haunted .back-link,
+.zone-haunted .page-header {
+  position: relative;
+  z-index: 6;
+}
+
+.zone-haunted .page-header h1,
+.zone-haunted .page-header p {
+  color: #e6ddff;
+}
+
+/* On a phone, dragging a finger here moves the light instead of the page. */
+.zone-haunted .scene {
+  border-color: #6c6296;
+  touch-action: none;
 }
 
 /* ---------- Animations ---------- */

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fd0f7"/>
+      <stop offset="1" stop-color="#e3f8ff"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b4e877"/>
+      <stop offset="1" stop-color="#74c544"/>
+    </linearGradient>
+
+    <!-- Each shape is drawn once here, then reused below with "use". -->
+    <g id="tree">
+      <ellipse cx="0" cy="2" rx="42" ry="9" fill="#4f9a35" opacity="0.5"/>
+      <path d="M-10 0 L-7 -55 L7 -55 L10 0 Z" fill="#a8703f"/>
+      <circle cx="-26" cy="-66" r="28" fill="#4fae3d"/>
+      <circle cx="26" cy="-66" r="28" fill="#429a35"/>
+      <circle cx="0" cy="-92" r="36" fill="#5cbd46"/>
+      <ellipse cx="-11" cy="-108" rx="14" ry="8" fill="#ffffff" opacity="0.4"/>
+    </g>
+    <g id="shrub">
+      <ellipse cx="0" cy="1" rx="46" ry="8" fill="#4f9a35" opacity="0.5"/>
+      <path d="M-44 0 C-48 -22 -28 -30 -20 -24 C-14 -44 14 -44 20 -24 C30 -30 48 -20 44 0 Z" fill="#46a23a"/>
+      <ellipse cx="-6" cy="-28" rx="11" ry="5" fill="#ffffff" opacity="0.35"/>
+      <circle cx="-24" cy="-11" r="4" fill="#ff6d6d"/>
+      <circle cx="6" cy="-13" r="4" fill="#ff6d6d"/>
+      <circle cx="28" cy="-9" r="4" fill="#ff6d6d"/>
+    </g>
+    <!-- The petals use whatever fill color the "use" line gives them. -->
+    <g id="flower">
+      <path d="M0 0 L0 -15" stroke="#3d8f30" stroke-width="3"/>
+      <circle cx="0" cy="-25" r="5"/>
+      <circle cx="-6" cy="-20" r="5"/>
+      <circle cx="6" cy="-20" r="5"/>
+      <circle cx="-4" cy="-14" r="5"/>
+      <circle cx="4" cy="-14" r="5"/>
+      <circle cx="0" cy="-19" r="4" fill="#ffd23e"/>
+    </g>
+    <g id="cloud" fill="#ffffff">
+      <ellipse cx="0" cy="0" rx="48" ry="14"/>
+      <circle cx="-16" cy="-9" r="16"/>
+      <circle cx="10" cy="-13" r="21"/>
+    </g>
+  </defs>
+
+  <!-- Sky, clouds, and far hills -->
+  <rect width="900" height="500" fill="url(#sky)"/>
+  <use xlink:href="#cloud" x="120" y="60"/>
+  <use xlink:href="#cloud" x="390" y="88"/>
+  <use xlink:href="#cloud" x="740" y="54"/>
+  <path d="M0 150 C150 80 290 90 430 145 C580 75 740 80 900 145 L900 260 L0 260 Z" fill="#a0dc84"/>
+
+  <!-- Grass and a sandy path -->
+  <path d="M0 175 C220 140 620 140 900 175 L900 500 L0 500 Z" fill="url(#grass)"/>
+  <path d="M430 154 C520 220 330 290 390 365 C420 410 380 460 350 500 L540 500 C560 440 530 400 490 350 C450 290 570 220 452 154 Z" fill="#f3dfa0"/>
+
+  <!-- Trees -->
+  <use xlink:href="#tree" x="60" y="215"/>
+  <use xlink:href="#tree" x="160" y="185"/>
+  <use xlink:href="#tree" x="330" y="180"/>
+  <use xlink:href="#tree" x="570" y="180"/>
+  <use xlink:href="#tree" x="735" y="188"/>
+  <use xlink:href="#tree" x="842" y="220"/>
+
+  <!-- Shrubs -->
+  <use xlink:href="#shrub" x="245" y="205"/>
+  <use xlink:href="#shrub" x="655" y="208"/>
+  <use xlink:href="#shrub" x="50" y="370"/>
+  <use xlink:href="#shrub" x="330" y="430"/>
+  <use xlink:href="#shrub" x="600" y="350"/>
+  <use xlink:href="#shrub" x="845" y="395"/>
+  <use xlink:href="#shrub" x="190" y="495"/>
+  <use xlink:href="#shrub" x="720" y="495"/>
+
+  <!-- Flowers -->
+  <g fill="#ff8fc0">
+    <use xlink:href="#flower" x="130" y="290"/>
+    <use xlink:href="#flower" x="310" y="300"/>
+    <use xlink:href="#flower" x="575" y="440"/>
+    <use xlink:href="#flower" x="770" y="300"/>
+    <use xlink:href="#flower" x="60" y="460"/>
+  </g>
+  <g fill="#ffffff">
+    <use xlink:href="#flower" x="160" y="305"/>
+    <use xlink:href="#flower" x="335" y="318"/>
+    <use xlink:href="#flower" x="605" y="452"/>
+    <use xlink:href="#flower" x="800" y="312"/>
+    <use xlink:href="#flower" x="250" y="410"/>
+  </g>
+  <g fill="#b58cf0">
+    <use xlink:href="#flower" x="110" y="315"/>
+    <use xlink:href="#flower" x="285" y="322"/>
+    <use xlink:href="#flower" x="550" y="460"/>
+    <use xlink:href="#flower" x="690" y="395"/>
+    <use xlink:href="#flower" x="830" y="475"/>
+  </g>
+</svg>

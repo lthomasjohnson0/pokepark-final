@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <!-- The light comes out of the top left corner, which is where you click. -->
+  <path d="M15 19 L19 15 L36 32 C38 35 35 38 32 36 Z" fill="#34beed" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M4 14 L14 4 L21 14 L14 21 Z" fill="#245168" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M4 14 L14 4 C8 2 2 8 4 14 Z" fill="#fff2a0" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+</svg>
