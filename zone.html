@@ -3,32 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meadow Zone | PokéPark Adventure</title>
+  <title>PokéPark Adventure</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="shared.js" defer></script>
-  <script src="meadow.js" defer></script>
+  <script src="zone.js" defer></script>
 </head>
 <body>
+  <!-- One page for every zone. The link says which one, like zone.html?zone=meadow -->
   <main class="page">
     <a class="back-link" href="map.html">&larr; Back to the park map</a>
     <header class="page-header">
-      <p class="eyebrow">PokéPark Adventure</p>
-      <h1>Meadow Zone</h1>
-      <p>Click a Pokémon to hear its cry and make a new friend.</p>
+      <h1 id="zone-title">Zone</h1>
+      <p>Click a Pokémon to make a friend. The ones with a star want a chase!</p>
     </header>
-    <p id="friend-count" class="friend-count" aria-live="polite">Friends: 0</p>
-    <p id="status" class="status" role="status">Finding Meadow Pokémon...</p>
-    <section id="pokemon-list" class="pokemon-list" aria-label="Meadow Pokémon"></section>
-    <aside id="pokemon-info" class="info-card" aria-label="Selected Pokémon" hidden>
-      <img id="info-sprite" src="" alt="">
+
+    <section id="scene" class="scene" aria-label="Pokémon in this zone">
+      <p id="message" class="message" role="status">Looking for Pokémon...</p>
+    </section>
+
+    <aside id="info-card" class="info-card" aria-label="Selected Pokémon" hidden>
+      <button id="close-card" class="close-button" type="button" aria-label="Close card">&times;</button>
+      <img id="info-sprite" alt="">
       <div>
         <h2 id="info-name"></h2>
         <p id="info-types"></p>
-        <button id="befriend-button" type="button">Befriend</button>
+        <button id="befriend-button" class="glossy-button" type="button">Befriend</button>
       </div>
     </aside>
-    <p id="interaction-status" class="interaction-status" role="status" aria-live="polite"></p>
+
     <div class="player player-corner">
       <div class="player-body">
         <img class="player-sprite" alt="Pikachu, the player, wearing a hat">

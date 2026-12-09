@@ -1,0 +1,210 @@
+// Runs one zone page: the moving Pokémon, the info card, and the chase challenge.
+
+const CHASE_HITS = 3;
+const CHASE_SECONDS = 10;
+
+const scene = document.querySelector("#scene");
+const message = document.querySelector("#message");
+const infoCard = document.querySelector("#info-card");
+const infoSprite = document.querySelector("#info-sprite");
+const infoName = document.querySelector("#info-name");
+const infoTypes = document.querySelector("#info-types");
+const befriendButton = document.querySelector("#befriend-button");
+const closeButton = document.querySelector("#close-card");
+
+// The Pokémon on the card: { details, challenge, character }
+let selected = null;
+// The chase happening right now, or null if there is none.
+let chase = null;
+
+// ---------- Moving around ----------
+
+function moveToRandomSpot(character) {
+  character.style.left = `${12 + Math.random() * 76}%`;
+  character.style.top = `${24 + Math.random() * 62}%`;
+}
+
+function moveEveryone() {
+  // Nobody else wanders during a chase.
+  if (!chase) {
+    scene.querySelectorAll(".pokemon-character").forEach(moveToRandomSpot);
+  }
+}
+
+// ---------- Info card ----------
+
+function showCard(pokemon) {
+  selected = pokemon;
+  infoSprite.src = getSprite(pokemon.details);
+  infoName.textContent = getName(pokemon.details);
+  infoTypes.textContent = pokemon.details.types.map((slot) => slot.type.name).join(" / ");
+
+  const alreadyFriends = friends.includes(pokemon.details.id);
+  befriendButton.disabled = alreadyFriends;
+  if (alreadyFriends) {
+    befriendButton.textContent = "Already friends";
+  } else if (pokemon.challenge) {
+    befriendButton.textContent = "Start chase!";
+  } else {
+    befriendButton.textContent = "Befriend";
+  }
+  infoCard.hidden = false;
+}
+
+function clickPokemon(pokemon) {
+  if (chase) {
+    hitChase(pokemon);
+    return;
+  }
+  playCry(pokemon.details);
+  message.textContent = `You met ${getName(pokemon.details)}!`;
+  showCard(pokemon);
+}
+
+function clickBefriend() {
+  if (selected.challenge) {
+    startChase(selected);
+  } else {
+    befriend(selected);
+  }
+}
+
+function befriend(pokemon) {
+  const name = getName(pokemon.details);
+  if (addFriend(pokemon.details.id)) {
+    message.textContent = `${name} is now your friend!`;
+  } else {
+    message.textContent = `Your browser could not save ${name}.`;
+  }
+  showCard(pokemon);
+}
+
+// ---------- Chase challenge: click it 3 times in 10 seconds ----------
+
+function startChase(pokemon) {
+  chase = { pokemon: pokemon, hits: 0, secondsLeft: CHASE_SECONDS, lastHit: 0 };
+  infoCard.hidden = true;
+  scene.classList.add("chasing");
+  pokemon.character.classList.add("chase-target");
+  scene.scrollIntoView({ block: "center" });
+
+  showChaseScore();
+  moveToRandomSpot(pokemon.character);
+  chase.zipTimer = setInterval(() => moveToRandomSpot(pokemon.character), 900);
+  chase.countdown = setInterval(tickChase, 1000);
+}
+
+function showChaseScore() {
+  const name = getName(chase.pokemon.details);
+  message.textContent = `Chase ${name}! ${chase.hits} / ${CHASE_HITS} clicks, ${chase.secondsLeft}s left`;
+}
+
+function tickChase() {
+  chase.secondsLeft -= 1;
+  if (chase.secondsLeft === 0) {
+    endChase(false);
+  } else {
+    showChaseScore();
+  }
+}
+
+function hitChase(pokemon) {
+  // Ignore other Pokémon, and ignore a fast double click on the same spot.
+  if (pokemon !== chase.pokemon || Date.now() - chase.lastHit < 400) {
+    return;
+  }
+  chase.lastHit = Date.now();
+  chase.hits += 1;
+  if (chase.hits === CHASE_HITS) {
+    endChase(true);
+  } else {
+    showChaseScore();
+    moveToRandomSpot(pokemon.character);
+  }
+}
+
+function endChase(won) {
+  const pokemon = chase.pokemon;
+  clearInterval(chase.zipTimer);
+  clearInterval(chase.countdown);
+  chase = null;
+  scene.classList.remove("chasing");
+  pokemon.character.classList.remove("chase-target");
+
+  if (won) {
+    playCry(pokemon.details);
+    befriend(pokemon);
+  } else {
+    message.textContent = `${getName(pokemon.details)} got away! Try again.`;
+    showCard(pokemon);
+  }
+}
+
+// ---------- Loading the zone ----------
+
+function addCharacter(details, challenge) {
+  const character = document.createElement("button");
+  character.className = "pokemon-character";
+  character.type = "button";
+
+  const sprite = document.createElement("img");
+  sprite.src = getSprite(details);
+  sprite.alt = "";
+
+  const name = document.createElement("span");
+  name.className = "name-tag";
+  name.textContent = getName(details);
+
+  character.append(sprite, name);
+
+  if (challenge) {
+    const star = document.createElement("span");
+    star.className = "challenge-star";
+    star.textContent = "★";
+    star.setAttribute("role", "img");
+    star.setAttribute("aria-label", "Chase challenge");
+    character.append(star);
+  }
+
+  const pokemon = { details: details, challenge: challenge, character: character };
+  character.addEventListener("click", () => clickPokemon(pokemon));
+  moveToRandomSpot(character);
+  scene.append(character);
+}
+
+async function loadZone() {
+  const zoneName = new URLSearchParams(location.search).get("zone") || "meadow";
+
+  try {
+    const response = await fetch("data/zones.json");
+    if (!response.ok) {
+      throw new Error("Could not load the zone list.");
+    }
+    const zones = await response.json();
+    if (!Object.hasOwn(zones, zoneName)) {
+      throw new Error("That zone does not exist.");
+    }
+
+    const title = `${zoneName[0].toUpperCase()}${zoneName.slice(1)} Zone`;
+    document.querySelector("#zone-title").textContent = title;
+    document.title = `${title} | PokéPark Adventure`;
+
+    const entries = zones[zoneName].filter((entry) => entry.id !== PLAYER_ID);
+    const allDetails = await Promise.all(entries.map((entry) => fetchPokemon(entry.id)));
+    allDetails.forEach((details, index) => {
+      addCharacter(details, entries[index].challenge === true);
+    });
+
+    message.textContent = `${entries.length} Pokémon are playing here!`;
+    setInterval(moveEveryone, 3000);
+  } catch (error) {
+    message.textContent = `Unable to load this zone: ${error.message}`;
+  }
+}
+
+befriendButton.addEventListener("click", clickBefriend);
+closeButton.addEventListener("click", () => {
+  infoCard.hidden = true;
+});
+
+loadZone();
