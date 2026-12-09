@@ -61,6 +61,62 @@ function playCry(details) {
   cryPlayer.play().catch((error) => console.warn("The cry did not play:", error));
 }
 
+// ---------- Top bar and Friend List ----------
+
+// Every page gets the same bar and panel, so they are added here once.
+document.body.insertAdjacentHTML("afterbegin", `
+  <div class="top-bar">
+    <button id="friends-button" class="glossy-button" type="button">Friend List</button>
+  </div>
+  <dialog id="friends-panel" class="friends-panel" aria-labelledby="friends-title">
+    <button id="close-friends" class="close-button" type="button" aria-label="Close Friend List">&times;</button>
+    <h2 id="friends-title">Friend List</h2>
+    <p id="friends-note" role="status"></p>
+    <ul id="friends-grid" class="friends-grid"></ul>
+  </dialog>
+`);
+
+const friendsPanel = document.querySelector("#friends-panel");
+const friendsNote = document.querySelector("#friends-note");
+const friendsGrid = document.querySelector("#friends-grid");
+
+function makeFriendItem(details) {
+  const item = document.createElement("li");
+
+  const sprite = document.createElement("img");
+  sprite.src = getSprite(details);
+  sprite.alt = "";
+
+  const name = document.createElement("span");
+  name.className = "name-tag";
+  name.textContent = getName(details);
+
+  item.append(sprite, name);
+  return item;
+}
+
+async function openFriendList() {
+  friendsGrid.replaceChildren();
+  friendsPanel.showModal();
+
+  if (friends.length === 0) {
+    friendsNote.textContent = "No friends yet. Go meet some Pokémon!";
+    return;
+  }
+
+  friendsNote.textContent = "Calling your friends...";
+  try {
+    const allDetails = await Promise.all(friends.map(fetchPokemon));
+    friendsGrid.replaceChildren(...allDetails.map(makeFriendItem));
+    friendsNote.textContent = `Friends: ${friends.length}`;
+  } catch (error) {
+    friendsNote.textContent = `Unable to show your friends: ${error.message}`;
+  }
+}
+
+document.querySelector("#friends-button").addEventListener("click", openFriendList);
+document.querySelector("#close-friends").addEventListener("click", () => friendsPanel.close());
+
 // ---------- Player avatar ----------
 
 async function loadPlayer() {

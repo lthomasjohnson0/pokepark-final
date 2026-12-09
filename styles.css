@@ -68,6 +68,64 @@ button:focus-visible {
   cursor: default;
 }
 
+/* ---------- Top bar ---------- */
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  min-height: 72px;
+  padding: 12px 16px;
+  border-bottom: 4px solid var(--sky);
+  background: linear-gradient(#ffffff, #e9f3f7);
+  box-shadow: 0 3px 8px rgba(36, 81, 104, 0.2);
+}
+
+/* ---------- Friend List panel ---------- */
+.friends-panel {
+  width: min(680px, calc(100% - 32px));
+  max-height: 80vh;
+  padding: 20px;
+  border: 6px solid var(--sky);
+  border-radius: 36px;
+  background: linear-gradient(#ffffff 50%, #e4f6fd);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-align: center;
+}
+
+.friends-panel[open] {
+  animation: pop 350ms ease;
+}
+
+.friends-panel::backdrop {
+  background: rgba(36, 81, 104, 0.55);
+}
+
+.friends-panel h2 {
+  margin: 0;
+  font-weight: 800;
+}
+
+.friends-panel p {
+  margin: 4px 0 16px;
+}
+
+.friends-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 14px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.friends-grid li {
+  display: grid;
+  justify-items: center;
+}
+
 /* ---------- Start screen ---------- */
 .title-screen {
   display: flex;
@@ -75,7 +133,8 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 32px;
-  min-height: 100vh;
+  /* Fill the screen below the top bar. */
+  min-height: calc(100vh - 72px);
   padding: 24px 16px;
   text-align: center;
 }
@@ -296,6 +355,7 @@ button:focus-visible {
 }
 
 .pokemon-character img,
+.friends-grid img,
 .info-card img {
   width: 88px;
   height: 88px;
