@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meadow Zone | PokéPark Adventure</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <script src="shared.js" defer></script>
   <script src="meadow.js" defer></script>
 </head>
 <body>
   <main class="page">
-    <a class="back-link" href="index.html">&larr; Back to the park map</a>
+    <a class="back-link" href="map.html">&larr; Back to the park map</a>
     <header class="page-header">
       <p class="eyebrow">PokéPark Adventure</p>
       <h1>Meadow Zone</h1>
@@ -27,6 +29,12 @@
       </div>
     </aside>
     <p id="interaction-status" class="interaction-status" role="status" aria-live="polite"></p>
+    <div class="player player-corner">
+      <div class="player-body">
+        <img class="player-sprite" alt="Pikachu, the player, wearing a hat">
+        <img class="player-hat" src="images/hat.svg" alt="">
+      </div>
+    </div>
   </main>
 </body>
 </html>

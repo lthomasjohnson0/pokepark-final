@@ -1,3 +1,14 @@
+/* ---------- Colors used across the site ---------- */
+:root {
+  --sky: #34beed;
+  --ink: #245168;
+  --ink-soft: #426778;
+  --edge: #b9cbd4;
+  --shadow: 0 6px 12px rgba(36, 81, 104, 0.25);
+  /* A white shine on the top half makes things look like glossy plastic. */
+  --gloss: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.2) 48%, rgba(255, 255, 255, 0) 50%);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -5,15 +16,168 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: #f3f8e9;
-  color: #233323;
-  font-family: Arial, Helvetica, sans-serif;
+  /* Thin stripes over white and sky blue, like the Wii menu. */
+  background:
+    repeating-linear-gradient(rgba(255, 255, 255, 0.5) 0 2px, transparent 2px 5px),
+    linear-gradient(#ffffff 35%, #aee4f8) fixed;
+  color: var(--ink);
+  font-family: "M PLUS Rounded 1c", "Arial Rounded MT Bold", Arial, sans-serif;
+  font-weight: 500;
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 4px solid #ff9d2e;
+  outline-offset: 3px;
+}
+
+/* ---------- Glossy buttons ---------- */
+.start-button,
+.back-link,
+.info-card button {
+  display: inline-block;
+  border: 4px solid var(--sky);
+  border-radius: 999px;
+  background: var(--gloss), linear-gradient(#f4fbfe, #cfe9f4);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.back-link {
+  margin-bottom: 20px;
+  padding: 8px 20px;
+}
+
+.info-card button {
+  padding: 6px 20px;
+}
+
+.back-link:hover,
+.info-card button:hover:enabled {
+  animation: pop 350ms ease;
+}
+
+.info-card button:disabled {
+  border-color: var(--edge);
+  box-shadow: none;
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+/* ---------- Start screen ---------- */
+.title-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  min-height: 100vh;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.game-title {
+  margin: 0;
+  color: var(--sky);
+  font-size: clamp(2rem, 7vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1;
+  /* White outline, then a blue edge underneath, like a sticker. */
+  -webkit-text-stroke: 10px #ffffff;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 4px 0 #1689b5) drop-shadow(0 8px 8px rgba(36, 81, 104, 0.25));
+}
+
+.game-title span {
+  display: block;
+  color: #ffb71c;
+  font-size: 1.6em;
+}
+
+.start-button {
+  padding: 16px 52px;
+  border-width: 6px;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  animation: bounce 1.2s ease-in-out infinite;
+}
+
+.start-button:hover {
+  background: var(--gloss), linear-gradient(#e2f7ff, #8fdcf7);
+}
+
+/* ---------- Player avatar (Pikachu and hat) ---------- */
+.player {
+  visibility: hidden;
+}
+
+.player-ready {
+  visibility: visible;
+}
+
+.player-body {
+  position: relative;
+  /* The Pikachu sprite is 50 by 46 pixels. Everything scales from the width. */
+  width: 250px;
+  aspect-ratio: 50 / 46;
+}
+
+.player-sprite {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* Change these numbers if a new hat needs to sit somewhere else. */
+.player-hat {
+  position: absolute;
+  top: 5%;
+  left: 18%;
+  width: 36%;
+}
+
+.player-big {
+  padding: 24px 44px;
+  border: 8px solid #ffffff;
+  border-radius: 48px;
+  background: var(--gloss), linear-gradient(#8edcf8, #d3f3c0);
+  box-shadow: 0 0 0 4px var(--edge), 0 12px 20px rgba(36, 81, 104, 0.3);
+}
+
+.player-corner {
+  position: fixed;
+  bottom: 14px;
+  left: 14px;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 100px;
+  border: 5px solid #ffffff;
+  border-radius: 50%;
+  background: var(--gloss), linear-gradient(#8edcf8, #d3f3c0);
+  box-shadow: 0 0 0 3px var(--sky), var(--shadow);
+  /* Clicks pass through, so the avatar never blocks a button. */
+  pointer-events: none;
+}
+
+.player-corner .player-body {
+  width: 75px;
+}
+
+.player-corner.player-ready {
+  animation: pop 500ms ease;
+}
+
+/* ---------- Page layout ---------- */
 .page {
   width: min(900px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 40px 0 56px;
+  /* Extra space at the bottom leaves room for the corner avatar. */
+  padding: 32px 0 136px;
 }
 
 .page-header {
@@ -23,74 +187,24 @@ body {
 
 .page-header h1 {
   margin: 4px 0 10px;
-  color: #285d38;
+  color: #147ca4;
   font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
 }
 
 .page-header p {
   margin: 0;
-  color: #526553;
 }
 
 .page-header .eyebrow {
-  color: #64864e;
-  font-size: 0.9rem;
-  font-weight: bold;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 800;
 }
-
-.friend-count {
-  margin: 0 0 8px;
-  color: #285d38;
-  font-weight: bold;
-  text-align: center;
-}
-
-.park-map {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.zone {
-  display: grid;
-  min-height: 130px;
-  place-items: center;
-  border: 3px solid rgba(35, 51, 35, 0.12);
-  border-radius: 18px;
-  color: #233323;
-  font-size: 1.1rem;
-  font-weight: bold;
-  text-align: center;
-  text-decoration: none;
-  transition: transform 150ms ease, filter 150ms ease;
-}
-
-.zone:hover,
-.zone:focus-visible {
-  filter: brightness(1.05);
-  transform: translateY(-3px);
-}
-
-.zone:focus-visible,
-.back-link:focus-visible {
-  outline: 3px solid #285d38;
-  outline-offset: 3px;
-}
-
-.zone-meadow { background: #a9d77f; }
-.zone-beach { background: #f4d783; }
-.zone-iceberg { background: #a8ddec; }
-.zone-cavern { background: #c6b6df; }
-.zone-lava { background: #ef9a73; }
-.zone-haunted { background: #aaa5bd; }
-.zone-granite { background: #b6b8ad; }
-.zone-flower { background: #f0abc9; }
 
 .coming-soon,
-.status {
-  color: #526553;
+.status,
+.interaction-status {
+  color: var(--ink-soft);
   text-align: center;
 }
 
@@ -98,20 +212,68 @@ body {
   margin: 24px 0 0;
 }
 
-.back-link {
-  display: inline-block;
-  margin-bottom: 20px;
-  color: #285d38;
-  font-weight: bold;
+.interaction-status {
+  min-height: 1.5em;
+}
+
+/* ---------- Park map: zones look like Wii channels ---------- */
+.park-map {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.zone {
+  display: grid;
+  min-height: 130px;
+  padding: 8px;
+  place-items: center;
+  border: 6px solid #ffffff;
+  border-radius: 28px;
+  background-image: var(--gloss);
+  background-origin: border-box;
+  box-shadow: 0 0 0 3px var(--edge), var(--shadow);
+  color: #233b47;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+
+.zone:hover,
+.zone:focus-visible {
+  box-shadow: 0 0 0 5px var(--sky), 0 10px 18px rgba(36, 81, 104, 0.3);
+  animation: pop 350ms ease;
+}
+
+.zone-meadow { background-color: #8fd65a; }
+.zone-beach { background-color: #ffd45c; }
+.zone-iceberg { background-color: #86daf5; }
+.zone-cavern { background-color: #bda2e6; }
+.zone-lava { background-color: #ff8f62; }
+.zone-haunted { background-color: #a39bc9; }
+.zone-granite { background-color: #b3bbc0; }
+.zone-flower { background-color: #ff9fca; }
+
+/* ---------- Zone page ---------- */
+.friend-count {
+  width: fit-content;
+  margin: 0 auto 8px;
+  padding: 4px 20px;
+  border: 3px solid var(--edge);
+  border-radius: 999px;
+  background: #ffffff;
+  font-weight: 800;
 }
 
 .pokemon-list {
   position: relative;
-  height: 460px;
+  height: 500px;
   overflow: hidden;
-  border: 3px solid #8cbd72;
-  border-radius: 20px;
-  background: linear-gradient(#c9e8a7, #a9d77f);
+  border: 8px solid #ffffff;
+  border-radius: 36px;
+  background: linear-gradient(#bdeeff, #d9f5b5 30%, #8fd65a);
+  box-shadow: 0 0 0 4px var(--edge), var(--shadow);
 }
 
 .pokemon-character {
@@ -121,59 +283,17 @@ body {
   width: 112px;
   padding: 4px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 20px;
   background: transparent;
-  color: #233323;
+  color: var(--ink);
   cursor: pointer;
-  text-align: center;
+  font: inherit;
   text-transform: capitalize;
   transform: translate(-50%, -50%);
   transition: left 2.5s ease-in-out, top 2.5s ease-in-out;
 }
 
-.pokemon-character:hover,
-.pokemon-character:focus-visible {
-  background: rgba(255, 255, 255, 0.75);
-}
-
-.pokemon-character:focus-visible,
-.info-card button:focus-visible {
-  outline: 3px solid #285d38;
-  outline-offset: 3px;
-}
-
-.pokemon-character img {
-  width: 88px;
-  height: 88px;
-  object-fit: contain;
-  image-rendering: pixelated;
-}
-
-.pokemon-character span {
-  padding: 3px 8px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.8);
-  color: #285d38;
-  font-size: 0.9rem;
-  font-weight: bold;
-}
-
-.info-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: min(340px, 100%);
-  margin: 18px auto 0;
-  padding: 12px;
-  border: 2px solid #d5e5c7;
-  border-radius: 16px;
-  background: #fff;
-}
-
-.info-card[hidden] {
-  display: none;
-}
-
+.pokemon-character img,
 .info-card img {
   width: 88px;
   height: 88px;
@@ -181,41 +301,71 @@ body {
   image-rendering: pixelated;
 }
 
+.pokemon-character:hover img,
+.pokemon-character:focus-visible img {
+  animation: bounce 500ms ease-in-out infinite;
+}
+
+.pokemon-character span {
+  padding: 1px 12px;
+  border: 2px solid var(--sky);
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: min(360px, 100%);
+  margin: 22px auto 0;
+  padding: 16px;
+  border: 5px solid var(--sky);
+  border-radius: 32px;
+  background: linear-gradient(#ffffff 50%, #e4f6fd);
+  box-shadow: var(--shadow);
+  animation: pop 350ms ease;
+}
+
+.info-card[hidden] {
+  display: none;
+}
+
 .info-card h2 {
-  margin: 0 0 4px;
-  color: #285d38;
+  margin: 0;
+  font-weight: 800;
   text-transform: capitalize;
 }
 
 .info-card p {
   margin: 0 0 10px;
-  color: #526553;
-  font-size: 0.9rem;
+  color: var(--ink-soft);
   text-transform: capitalize;
 }
 
-.info-card button {
-  padding: 8px 12px;
-  border: 0;
-  border-radius: 8px;
-  background: #4b8c4f;
-  color: #fff;
-  cursor: pointer;
-  font: inherit;
-  font-weight: bold;
+/* ---------- Animations ---------- */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
-.info-card button:disabled {
-  background: #7d8c7d;
-  cursor: default;
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.08); }
+  70% { transform: scale(0.97); }
+  100% { transform: scale(1); }
 }
 
-.interaction-status {
-  min-height: 1.25em;
-  color: #526553;
-  text-align: center;
+/* Turn the bouncing off for people who ask their device for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
 }
 
+/* ---------- Phones ---------- */
 @media (max-width: 600px) {
   .park-map {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -225,7 +375,18 @@ body {
     min-height: 110px;
   }
 
-  .pokemon-list {
-    height: 400px;
+  .player-big .player-body {
+    width: 200px;
+  }
+
+  .player-corner {
+    bottom: 10px;
+    left: 10px;
+    width: 72px;
+    height: 72px;
+  }
+
+  .player-corner .player-body {
+    width: 50px;
   }
 }

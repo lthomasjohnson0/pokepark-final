@@ -20,7 +20,7 @@ function updateFriendCount() {
 
 function showPokemon(details) {
   selectedPokemon = details;
-  infoSprite.src = details.sprites.front_default || "";
+  infoSprite.src = getSprite(details);
   infoSprite.alt = `${details.name} sprite`;
   infoName.textContent = details.name;
   infoTypes.textContent = details.types.map((type) => type.type.name).join(" / ");
@@ -82,7 +82,7 @@ async function loadMeadowPokemon() {
       if (!Array.isArray(parsedFriends) || parsedFriends.some((id) => !Number.isInteger(id))) {
         throw new Error("The saved friends list has an invalid format.");
       }
-      friends = new Set(parsedFriends);
+      friends = new Set(parsedFriends.filter((id) => id !== PLAYER_ID));
     }
     updateFriendCount();
     friendsLoaded = true;
@@ -93,7 +93,7 @@ async function loadMeadowPokemon() {
     }
 
     const zones = await zonesResponse.json();
-    const meadowIds = zones.meadow;
+    const meadowIds = zones.meadow.filter((id) => id !== PLAYER_ID);
     const pokemon = await Promise.all(
       meadowIds.map(async (id) => {
         const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}/`);
@@ -111,7 +111,7 @@ async function loadMeadowPokemon() {
       character.setAttribute("aria-label", `Meet ${details.name}`);
 
       const sprite = document.createElement("img");
-      sprite.src = details.sprites.front_default || "";
+      sprite.src = getSprite(details);
       sprite.alt = `${details.name} sprite`;
 
       const name = document.createElement("span");
