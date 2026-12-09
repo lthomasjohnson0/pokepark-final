@@ -71,6 +71,7 @@ document.body.insertAdjacentHTML("afterbegin", `
   <div class="top-bar">
     <p class="prism-count"><img src="images/prism.svg" alt=""> Prism pieces: <span id="prism-pieces"></span></p>
     <button id="friends-button" class="glossy-button" type="button">Friend List</button>
+    <button id="reset-button" class="reset-button" type="button">Reset progress</button>
   </div>
   <dialog id="friends-panel" class="friends-panel" aria-labelledby="friends-title">
     <button id="close-friends" class="close-button" type="button" aria-label="Close Friend List">&times;</button>
@@ -135,6 +136,17 @@ async function openFriendList() {
 
 document.querySelector("#friends-button").addEventListener("click", openFriendList);
 document.querySelector("#close-friends").addEventListener("click", () => friendsPanel.close());
+
+// ---------- Reset progress ----------
+
+function resetProgress() {
+  if (confirm("Say goodbye to all your friends and start over?")) {
+    localStorage.removeItem(FRIENDS_KEY);
+    location.href = "map.html";
+  }
+}
+
+document.querySelector("#reset-button").addEventListener("click", resetProgress);
 
 // ---------- Player avatar ----------
 
