@@ -82,6 +82,18 @@ button:focus-visible {
   box-shadow: 0 3px 8px rgba(36, 81, 104, 0.2);
 }
 
+.prism-count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-weight: 800;
+}
+
+.prism-count img {
+  width: 26px;
+}
+
 /* ---------- Friend List panel ---------- */
 .friends-panel {
   width: min(680px, calc(100% - 32px));

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 70">
+  <!-- Four colored sides that make one gem -->
+  <path d="M30 4 L8 22 L30 28 Z" fill="#ff9fca"/>
+  <path d="M30 4 L52 22 L30 28 Z" fill="#ffd45c"/>
+  <path d="M8 22 L30 28 L30 66 Z" fill="#86daf5"/>
+  <path d="M52 22 L30 28 L30 66 Z" fill="#8fd65a"/>
+  <path d="M30 4 L8 22 L30 66 L52 22 Z" fill="none" stroke="#245168" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Shiny spot -->
+  <path d="M16 21 L26 12" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+</svg>

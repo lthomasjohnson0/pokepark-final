@@ -3,6 +3,8 @@
 // The player is Pikachu (number 25), so Pikachu can never be befriended.
 const PLAYER_ID = 25;
 const FRIENDS_KEY = "pokepark-friends";
+// Every friend is worth one Sky Prism piece.
+const PRISM_PIECES = 14;
 
 // ---------- Saved friends ----------
 
@@ -29,6 +31,7 @@ function addFriend(id) {
     return false;
   }
   friends = newFriends;
+  showPrismPieces();
   return true;
 }
 
@@ -66,6 +69,7 @@ function playCry(details) {
 // Every page gets the same bar and panel, so they are added here once.
 document.body.insertAdjacentHTML("afterbegin", `
   <div class="top-bar">
+    <p class="prism-count"><img src="images/prism.svg" alt=""> Prism pieces: <span id="prism-pieces"></span></p>
     <button id="friends-button" class="glossy-button" type="button">Friend List</button>
   </div>
   <dialog id="friends-panel" class="friends-panel" aria-labelledby="friends-title">
@@ -75,6 +79,21 @@ document.body.insertAdjacentHTML("afterbegin", `
     <ul id="friends-grid" class="friends-grid"></ul>
   </dialog>
 `);
+
+function showPrismPieces() {
+  // Friends after the 14th still count as friends, but the Prism is already full.
+  const pieces = Math.min(friends.length, PRISM_PIECES);
+  document.querySelector("#prism-pieces").textContent = `${pieces} / ${PRISM_PIECES}`;
+}
+
+showPrismPieces();
+
+// The browser's Back button can show an old copy of a page, so load it fresh.
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) {
+    location.reload();
+  }
+});
 
 const friendsPanel = document.querySelector("#friends-panel");
 const friendsNote = document.querySelector("#friends-note");
