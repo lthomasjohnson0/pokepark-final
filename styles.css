@@ -320,6 +320,104 @@ button:focus-visible {
 .zone-granite { background-color: #b3bbc0; }
 .zone-flower { background-color: #ff9fca; }
 
+/* The Sky Pavilion is one wide tile under the zones. */
+.pavilion-tile {
+  grid-column: 1 / -1;
+  align-content: center;
+  background-image: var(--gloss), linear-gradient(90deg, #ff9fca, #ffd45c, #8fd65a, #86daf5, #bda2e6);
+  font-size: 1.4rem;
+}
+
+.pavilion-tile span {
+  font-size: 1rem;
+}
+
+.pavilion-tile.locked {
+  background-image: var(--gloss), linear-gradient(#dbe4e8, #c3d0d6);
+  box-shadow: 0 0 0 3px var(--edge);
+  animation: none;
+}
+
+/* ---------- Sky Pavilion ---------- */
+.pavilion-friends {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.pavilion-friend {
+  display: grid;
+  justify-items: center;
+  width: 124px;
+  padding: 10px 4px;
+  border: 4px solid #ffffff;
+  border-radius: 28px;
+  background: linear-gradient(#ffffff, #cdeffc);
+  box-shadow: 0 0 0 3px var(--edge), var(--shadow);
+  cursor: pointer;
+  font: inherit;
+}
+
+.pavilion-friend:hover:enabled img {
+  animation: bounce 500ms ease-in-out infinite;
+}
+
+.pavilion-friend:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pavilion-friend.mew-found {
+  background: linear-gradient(#ffffff, #ffc4df);
+  box-shadow: 0 0 0 5px #ff8fc0, 0 0 30px 10px #ffc4df;
+  animation: bounce 600ms ease-in-out infinite;
+}
+
+/* The ending covers the whole screen. */
+.ending {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 24px 16px;
+  border: 0;
+  background: linear-gradient(#ffffff, #ffe3f0 35%, #c9effc);
+  color: var(--ink);
+  text-align: center;
+}
+
+.ending[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 20px;
+}
+
+.ending h2,
+.ending p {
+  margin: 0;
+}
+
+.ending h2 {
+  color: #147ca4;
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.ending-prism {
+  width: 110px;
+  filter: drop-shadow(0 0 16px #ffd45c);
+  animation: bounce 1.6s ease-in-out infinite;
+}
+
+.ending-mew {
+  height: 130px;
+  image-rendering: pixelated;
+}
+
 /* ---------- Zone page ---------- */
 .scene {
   position: relative;
@@ -368,6 +466,7 @@ button:focus-visible {
 
 .pokemon-character img,
 .friends-grid img,
+.pavilion-friend img,
 .info-card img {
   width: 88px;
   height: 88px;

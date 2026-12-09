@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sky Pavilion | PokéPark Adventure</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="shared.js" defer></script>
+  <script src="pavilion.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <a class="back-link" href="map.html">&larr; Back to the park map</a>
+    <header class="page-header">
+      <h1>Sky Pavilion</h1>
+      <p id="pavilion-message" role="status">Gathering your friends...</p>
+    </header>
+
+    <section id="pavilion-friends" class="pavilion-friends" aria-label="Your friends"></section>
+
+    <dialog id="ending" class="ending" aria-labelledby="ending-title">
+      <img class="ending-prism" src="images/prism.svg" alt="The Sky Prism">
+      <h2 id="ending-title">You restored the Sky Prism!</h2>
+      <img id="ending-mew" class="ending-mew" alt="Mew">
+      <p>Mew was hiding with your friends the whole time. Thanks for saving the park!</p>
+      <a class="start-button" href="map.html">Back to the park</a>
+    </dialog>
+
+    <div class="player player-corner">
+      <div class="player-body">
+        <img class="player-sprite" alt="Pikachu, the player, wearing a hat">
+        <img class="player-hat" src="images/hat.svg" alt="">
+      </div>
+    </div>
+  </main>
+</body>
+</html>
