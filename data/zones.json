@@ -26,6 +26,13 @@
       { "piece": "tallGrass", "x": 20, "y": 88, "across": 6, "down": 5 },
       { "piece": "tallGrass", "x": 79, "y": 82, "across": 5, "down": 4 }
     ],
+    "mapScenery": [
+      { "piece": "roundTree", "x": 24, "y": 56 },
+      { "piece": "roundTree", "x": 80, "y": 52 },
+      { "piece": "bush", "x": 52, "y": 44 },
+      { "piece": "tallGrass", "x": 66, "y": 80, "across": 3, "down": 2 },
+      { "piece": "redFlowers", "x": 32, "y": 80 }
+    ],
     "pokemon": [
       { "id": 1 },
       { "id": 152 },
@@ -56,6 +63,13 @@
       { "piece": "orangeShell", "x": 62, "y": 58 },
       { "piece": "shell", "x": 80, "y": 86 },
       { "piece": "orangeShell", "x": 20, "y": 84 }
+    ],
+    "mapScenery": [
+      { "piece": "palmTree", "x": 26, "y": 66 },
+      { "piece": "palmTree", "x": 78, "y": 58 },
+      { "piece": "rock", "x": 52, "y": 42 },
+      { "piece": "shell", "x": 55, "y": 70 },
+      { "piece": "orangeShell", "x": 80, "y": 76 }
     ],
     "pokemon": [
       { "id": 393 },
@@ -88,6 +102,12 @@
       { "piece": "snowPile", "x": 50, "y": 96 }
     ],
     "particles": { "piece": "snowflake", "count": 45, "motion": "falling" },
+    "mapScenery": [
+      { "piece": "frostedPine", "x": 22, "y": 64 },
+      { "piece": "frostedPine", "x": 82, "y": 58 },
+      { "piece": "iceBlock", "x": 52, "y": 52 },
+      { "piece": "snowPile", "x": 62, "y": 78 }
+    ],
     "pokemon": [
       { "id": 131 },
       { "id": 362 },
@@ -117,6 +137,12 @@
       { "piece": "rock", "x": 20, "y": 40 },
       { "piece": "rock", "x": 5, "y": 76 },
       { "piece": "rock", "x": 78, "y": 88 }
+    ],
+    "mapScenery": [
+      { "piece": "blueCrystal", "x": 24, "y": 56 },
+      { "piece": "pinkCrystal", "x": 78, "y": 64 },
+      { "piece": "lantern", "x": 52, "y": 56 },
+      { "piece": "rock", "x": 38, "y": 78 }
     ],
     "pokemon": [
       { "id": 304 },
@@ -149,6 +175,12 @@
       { "piece": "charredRock", "x": 66, "y": 40 }
     ],
     "particles": { "piece": "ember", "count": 18, "motion": "rising" },
+    "mapScenery": [
+      { "piece": "charredRock", "x": 24, "y": 44 },
+      { "piece": "lavaCrack", "x": 46, "y": 66 },
+      { "piece": "charredRock", "x": 78, "y": 48 },
+      { "piece": "lavaCrack", "x": 78, "y": 80 }
+    ],
     "pokemon": [
       { "id": 4 },
       { "id": 37 },
@@ -176,6 +208,12 @@
       { "piece": "gravestone", "x": 7, "y": 78 },
       { "piece": "gravestone", "x": 17, "y": 82 },
       { "piece": "gravestone", "x": 80, "y": 88 }
+    ],
+    "mapScenery": [
+      { "piece": "deadTree", "x": 24, "y": 66 },
+      { "piece": "gravestone", "x": 54, "y": 50 },
+      { "piece": "gravestone", "x": 76, "y": 56 },
+      { "piece": "gravestone", "x": 64, "y": 78 }
     ],
     "pokemon": [
       { "id": 92 },
@@ -205,6 +243,11 @@
       { "piece": "cactus", "x": 89, "y": 46 },
       { "piece": "cactus", "x": 6, "y": 76 },
       { "piece": "cactus", "x": 72, "y": 94 }
+    ],
+    "mapScenery": [
+      { "piece": "ruins", "x": 40, "y": 62 },
+      { "piece": "cactus", "x": 82, "y": 60 },
+      { "piece": "brokenPillar", "x": 66, "y": 80 }
     ],
     "pokemon": [
       { "id": 133 },
@@ -237,6 +280,13 @@
       { "piece": "butterfly", "x": 38, "y": 34 },
       { "piece": "blueButterfly", "x": 60, "y": 42 },
       { "piece": "butterfly", "x": 80, "y": 64 }
+    ],
+    "mapScenery": [
+      { "piece": "sunflower", "x": 22, "y": 58 },
+      { "piece": "sunflower", "x": 80, "y": 56 },
+      { "piece": "fence", "x": 51, "y": 40, "across": 2 },
+      { "piece": "pinkTulip", "x": 36, "y": 78, "across": 2 },
+      { "piece": "yellowTulip", "x": 66, "y": 78, "across": 2 }
     ],
     "pokemon": [
       { "id": 182 },

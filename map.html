@@ -6,7 +6,9 @@
   <title>Park Map | PokéPark Adventure</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="scenery.css">
   <script src="shared.js" defer></script>
+  <script src="js/scenery.js" defer></script>
   <script src="map.js" defer></script>
 </head>
 <body>
@@ -18,19 +20,52 @@
     </header>
 
     <nav class="park-map" aria-label="Park zones">
-      <a class="zone zone-meadow" href="zone.html?zone=meadow">Meadow Zone</a>
-      <a class="zone zone-beach" href="zone.html?zone=beach">Beach Zone</a>
-      <a class="zone zone-iceberg" href="zone.html?zone=iceberg">Iceberg Zone</a>
-      <a class="zone zone-cavern" href="zone.html?zone=cavern">Cavern Zone</a>
-      <a class="zone zone-lava" href="zone.html?zone=lava">Lava Zone</a>
-      <a class="zone zone-haunted" href="zone.html?zone=haunted">Haunted Zone</a>
-      <a class="zone zone-granite" href="zone.html?zone=granite">Granite Zone</a>
-      <a class="zone zone-flower" href="zone.html?zone=flower">Flower Zone</a>
-      <a class="zone pavilion-tile locked" id="pavilion-tile">
-        Sky Pavilion
-        <span id="pavilion-note">Locked: collect 14 Prism pieces</span>
+      <a class="pavilion-tile locked" id="pavilion-tile">
+        <span id="map-sky" class="map-sky"></span>
+        <span id="pavilion-picture" class="pavilion-picture"></span>
+        <span class="zone-sign">
+          Sky Pavilion
+          <span id="pavilion-note" class="pavilion-note">Locked: collect 14 Prism pieces</span>
+        </span>
       </a>
+
+      <!-- map.js draws each island, using the pieces listed in data/zones.json. -->
+      <div id="sea" class="sea waves">
+        <a class="zone zone-meadow" href="zone.html?zone=meadow">
+          <span class="coast"><span class="island" data-zone="meadow"></span></span>
+          <span class="zone-sign">Meadow Zone</span>
+        </a>
+        <a class="zone zone-beach" href="zone.html?zone=beach">
+          <span class="coast"><span class="island" data-zone="beach"></span></span>
+          <span class="zone-sign">Beach Zone</span>
+        </a>
+        <a class="zone zone-iceberg" href="zone.html?zone=iceberg">
+          <span class="coast"><span class="island" data-zone="iceberg"></span></span>
+          <span class="zone-sign">Iceberg Zone</span>
+        </a>
+        <a class="zone zone-cavern" href="zone.html?zone=cavern">
+          <span class="coast"><span class="island" data-zone="cavern"></span></span>
+          <span class="zone-sign">Cavern Zone</span>
+        </a>
+        <a class="zone zone-lava" href="zone.html?zone=lava">
+          <span class="coast"><span class="island" data-zone="lava"></span></span>
+          <span class="zone-sign">Lava Zone</span>
+        </a>
+        <a class="zone zone-haunted" href="zone.html?zone=haunted">
+          <span class="coast"><span class="island" data-zone="haunted"></span></span>
+          <span class="zone-sign">Haunted Zone</span>
+        </a>
+        <a class="zone zone-granite" href="zone.html?zone=granite">
+          <span class="coast"><span class="island" data-zone="granite"></span></span>
+          <span class="zone-sign">Granite Zone</span>
+        </a>
+        <a class="zone zone-flower" href="zone.html?zone=flower">
+          <span class="coast"><span class="island" data-zone="flower"></span></span>
+          <span class="zone-sign">Flower Zone</span>
+        </a>
+      </div>
     </nav>
+
     <div class="player player-corner">
       <div class="player-body">
         <img class="player-sprite" alt="Pikachu, the player, wearing a hat">
