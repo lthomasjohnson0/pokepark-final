@@ -3,8 +3,8 @@
 // The player is Pikachu (number 25), so Pikachu can never be befriended.
 const PLAYER_ID = 25;
 const FRIENDS_KEY = "pokepark-friends";
-// Every friend is worth one Sky Prism piece.
-const PRISM_PIECES = 14;
+// The first 2 friends in each zone give you a Sky Prism piece, and open the next zone.
+const PIECES_PER_ZONE = 2;
 
 // ---------- Saved friends ----------
 
@@ -33,6 +33,61 @@ function addFriend(id) {
   friends = newFriends;
   showPrismPieces();
   return true;
+}
+
+// ---------- Zones and Prism pieces ----------
+
+// Everything in data/zones.json. It is null until the file loads.
+let zones = null;
+
+async function loadZones() {
+  const response = await fetch("data/zones.json");
+  if (!response.ok) {
+    throw new Error("Could not load the zone list.");
+  }
+  zones = await response.json();
+  showPrismPieces();
+}
+
+function countFriendsIn(zoneName) {
+  return zones[zoneName].pokemon.filter((entry) => friends.includes(entry.id)).length;
+}
+
+// Friends after the second one in a zone do not give more pieces.
+function countPiecesIn(zoneName) {
+  return Math.min(countFriendsIn(zoneName), PIECES_PER_ZONE);
+}
+
+function countAllPieces() {
+  let pieces = 0;
+  Object.keys(zones).forEach((zoneName) => {
+    pieces += countPiecesIn(zoneName);
+  });
+  return pieces;
+}
+
+function piecesNeeded() {
+  return Object.keys(zones).length * PIECES_PER_ZONE;
+}
+
+// "meadow" becomes "Meadow Zone".
+function getZoneTitle(zoneName) {
+  return `${zoneName[0].toUpperCase()}${zoneName.slice(1)} Zone`;
+}
+
+// Zones open in the same order as the list in zones.json.
+function isZoneOpen(zoneName) {
+  const names = Object.keys(zones);
+  const place = names.indexOf(zoneName);
+  if (place === 0) {
+    return true;
+  }
+  // A zone where you already have friends never locks again.
+  return countPiecesIn(names[place - 1]) === PIECES_PER_ZONE || countFriendsIn(zoneName) > 0;
+}
+
+function isPavilionOpen() {
+  return countAllPieces() === piecesNeeded();
 }
 
 // ---------- PokeAPI helpers ----------
@@ -82,12 +137,8 @@ document.body.insertAdjacentHTML("afterbegin", `
 `);
 
 function showPrismPieces() {
-  // Friends after the 14th still count as friends, but the Prism is already full.
-  const pieces = Math.min(friends.length, PRISM_PIECES);
-  document.querySelector("#prism-pieces").textContent = `${pieces} / ${PRISM_PIECES}`;
+  document.querySelector("#prism-pieces").textContent = `${countAllPieces()} / ${piecesNeeded()}`;
 }
-
-showPrismPieces();
 
 // The browser's Back button can show an old copy of a page, so load it fresh.
 window.addEventListener("pageshow", (event) => {
@@ -165,3 +216,7 @@ async function loadPlayer() {
 }
 
 loadPlayer();
+
+// Other files wait for this with "await zonesReady" before they use the zones.
+const zonesReady = loadZones();
+zonesReady.catch((error) => console.error(error));

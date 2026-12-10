@@ -16,6 +16,9 @@ const infoTypes = document.querySelector("#info-types");
 const befriendButton = document.querySelector("#befriend-button");
 const closeButton = document.querySelector("#close-card");
 
+// The link says which zone this is, like zone.html?zone=meadow
+const zoneName = new URLSearchParams(location.search).get("zone") || "meadow";
+
 // The Pokémon on the card: { details, challenge, character }
 let selected = null;
 // The chase happening right now, or null if there is none.
@@ -120,10 +123,34 @@ function clickBefriend() {
   }
 }
 
+function showProgress() {
+  document.querySelector("#zone-progress").textContent =
+    `Prism pieces here: ${countPiecesIn(zoneName)} / ${PIECES_PER_ZONE}. `
+    + `Friends here: ${countFriendsIn(zoneName)} / ${zones[zoneName].pokemon.length}.`;
+}
+
+// What to add to the "is now your friend!" message.
+function getReward(piecesBefore) {
+  if (countPiecesIn(zoneName) === piecesBefore) {
+    return "";
+  }
+  if (isPavilionOpen()) {
+    return " That was the last Prism piece! The Sky Pavilion is open!";
+  }
+  const names = Object.keys(zones);
+  const nextZone = names[names.indexOf(zoneName) + 1];
+  if (countPiecesIn(zoneName) === PIECES_PER_ZONE && nextZone) {
+    return ` You got a Prism piece! The ${getZoneTitle(nextZone)} is open!`;
+  }
+  return " You got a Prism piece!";
+}
+
 function befriend(pokemon) {
   const name = getName(pokemon.details);
+  const piecesBefore = countPiecesIn(zoneName);
   if (addFriend(pokemon.details.id)) {
-    showMessage(`${name} is now your friend!`);
+    showMessage(`${name} is now your friend!${getReward(piecesBefore)}`);
+    showProgress();
   } else {
     showMessage(`Your browser could not save ${name}.`);
   }
@@ -229,14 +256,8 @@ function addCharacter(details, challenge) {
 }
 
 async function loadZone() {
-  const zoneName = new URLSearchParams(location.search).get("zone") || "meadow";
-
   try {
-    const response = await fetch("data/zones.json");
-    if (!response.ok) {
-      throw new Error("Could not load the zone list.");
-    }
-    const zones = await response.json();
+    await zonesReady;
     if (!Object.hasOwn(zones, zoneName)) {
       throw new Error("That zone does not exist.");
     }
@@ -244,13 +265,20 @@ async function loadZone() {
     // This class gives the page its zone color, scenery, or darkness.
     document.body.classList.add(`zone-${zoneName}`);
 
-    const title = `${zoneName[0].toUpperCase()}${zoneName.slice(1)} Zone`;
+    const title = getZoneTitle(zoneName);
     document.querySelector("#zone-title").textContent = title;
     document.title = `${title} | PokéPark Adventure`;
+    showProgress();
 
     const zone = zones[zoneName];
     horizon = zone.horizon;
     drawScenery(scene, zone);
+
+    // Someone could type this page's address before the zone is open.
+    if (!isZoneOpen(zoneName)) {
+      showMessage(`This zone is still closed. Make ${PIECES_PER_ZONE} friends in the zone before it first!`);
+      return;
+    }
 
     const entries = zone.pokemon.filter((entry) => entry.id !== PLAYER_ID);
     const allDetails = await Promise.all(entries.map((entry) => fetchPokemon(entry.id)));

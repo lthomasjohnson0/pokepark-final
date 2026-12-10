@@ -54,13 +54,14 @@ function revealMew(button, sprite, name, mew) {
 }
 
 async function loadPavilion() {
-  // Someone could type this page's address before it is unlocked.
-  if (friends.length < PRISM_PIECES) {
-    pavilionMessage.textContent = `The Sky Pavilion is locked. Collect all ${PRISM_PIECES} Prism pieces first!`;
-    return;
-  }
-
   try {
+    await zonesReady;
+    // Someone could type this page's address before it is unlocked.
+    if (!isPavilionOpen()) {
+      pavilionMessage.textContent = `The Sky Pavilion is locked. Collect all ${piecesNeeded()} Prism pieces first!`;
+      return;
+    }
+
     const mew = await fetchPokemon(MEW_ID);
     const allDetails = await Promise.all(friends.map(fetchPokemon));
     const mewSpot = Math.floor(Math.random() * allDetails.length);

@@ -368,6 +368,11 @@ h2 {
   margin: 0;
 }
 
+.page-header .zone-progress {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
 /* ---------- Park map ---------- */
 /* One big box: the sky on top, and the sea with eight islands below. */
 .park-map {
@@ -451,6 +456,24 @@ h2 {
   white-space: nowrap;
 }
 
+.zone-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 1rem;
+}
+
+.zone-note img {
+  width: 15px;
+}
+
+/* A Prism piece you have not found yet is only a dark shape. */
+.zone-note .missing {
+  filter: brightness(0);
+  opacity: 0.35;
+}
+
 /* Wooden bridges. ::after goes to the island on the right, ::before goes down. */
 .zone::after,
 .zone::before {
@@ -529,11 +552,12 @@ h2 {
   font-size: 1rem;
 }
 
-/* While it is locked, it is only a dark shape in the clouds. */
+/* Locked places are gray and dark. */
 .locked {
   --zone-color: #c8d0d8;
 }
 
+.locked .island,
 .locked .pavilion-picture {
   filter: grayscale(1) brightness(0.55);
 }
