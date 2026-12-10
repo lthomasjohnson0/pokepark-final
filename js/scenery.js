@@ -1835,6 +1835,52 @@ const SCENERY = {
       "...........L.....LLLJJJJJJJJJLLLLLJJJJJJJJJJJLLLLLJJJJJJJJJLLL...L..........",
     ],
   },
+
+  // Story: the Sky Prism
+  skyPrism: {
+    glow: "#fff2a0",
+    colors: { A: "#283048", B: "#ffd45c", C: "#ff9fca", D: "#ffffff", E: "#86daf5", F: "#8fd65a" },
+    pixels: [
+      "........A........",
+      ".......ABA.......",
+      ".....AACBBAA.....",
+      "....ACCCBBBBA....",
+      "...ACCDCBBBBBA...",
+      "..ACCDCCBBBBBBA..",
+      ".ACCDCCCBBBBBBBA.",
+      "AEECCCCCBBBBBBFFA",
+      ".AEEEEECBBFFFFFA.",
+      ".AEEEEEEFFFFFFFA.",
+      "..AEEEEEFFFFFFA..",
+      "...AEEEEFFFFFA...",
+      "...AEEEEFFFFFA...",
+      "....AEEEFFFFA....",
+      "....AEEEFFFFA....",
+      ".....AEEFFFA.....",
+      ".....AEEFFFA.....",
+      "......AEFFA......",
+      ".......AFA.......",
+      ".......AFA.......",
+      "........A........",
+    ],
+  },
+
+  // Story: a broken piece of the Sky Prism
+  prismShard: {
+    colors: { A: "#283048", B: "#86daf5", C: "#ffd45c", D: "#ffffff" },
+    pixels: [
+      "...A....",
+      "..ABA...",
+      ".ABBCA..",
+      "ABBDCCA.",
+      "ABDBCCCA",
+      ".ABBBBA.",
+      ".ABBBA..",
+      ".ABBA...",
+      "..AA....",
+      "........",
+    ],
+  },
 };
 
 // ---------- Turning letters into an SVG picture ----------

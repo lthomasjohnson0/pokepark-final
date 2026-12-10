@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Story | PokéPark Adventure</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="scenery.css">
+  <script src="shared.js" defer></script>
+  <script src="js/scenery.js" defer></script>
+  <script src="js/dialogue.js" defer></script>
+  <script src="story.js" defer></script>
+</head>
+<body>
+  <main class="page story">
+    <div class="scene-frame">
+      <!-- story.js draws a new picture here for each part of the story. -->
+      <div id="scene" class="scene"></div>
+
+      <!-- Pikachu walks in when the story asks for help. -->
+      <div id="story-player" class="player player-story" hidden>
+        <div class="player-body">
+          <img class="player-sprite" alt="Pikachu, the player, wearing a hat">
+          <img class="player-hat" src="images/hat.svg" alt="">
+        </div>
+      </div>
+
+      <div id="message" class="message">
+        <!-- The typed words are for looking at. Screen readers get the whole sentence at once. -->
+        <span id="typed-message" aria-hidden="true"></span>
+        <span id="spoken-message" class="screen-reader-text" role="status"></span>
+      </div>
+    </div>
+
+    <div class="story-buttons">
+      <button id="next-button" class="menu-button" type="button">Next</button>
+      <a id="skip-link" class="back-link" href="map.html">Skip story</a>
+    </div>
+
+    <div class="player player-corner">
+      <div class="player-body">
+        <img class="player-sprite" alt="">
+        <img class="player-hat" src="images/hat.svg" alt="">
+      </div>
+    </div>
+  </main>
+</body>
+</html>

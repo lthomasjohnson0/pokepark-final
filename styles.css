@@ -852,6 +852,69 @@ h2 {
   left: -17px;
 }
 
+/* ---------- Story ---------- */
+.story .scene-frame {
+  cursor: pointer;
+}
+
+/* The words go at the bottom, with room for three lines. */
+.story .message {
+  top: auto;
+  bottom: 26px;
+  max-width: 720px;
+  min-height: 102px;
+}
+
+.story-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.story-buttons .back-link {
+  --button: #d8dce4;
+  margin: 0;
+}
+
+.story-buttons [hidden] {
+  display: none;
+}
+
+.story-pokemon {
+  position: absolute;
+  width: calc(var(--sprite-width, 44) * 2px);
+  image-rendering: pixelated;
+  transform: translate(-50%, -100%);
+}
+
+/* A mystery Pokémon is only a dark shape. */
+.story-pokemon.shadow {
+  width: calc(var(--sprite-width, 44) * 3px);
+  filter: brightness(0);
+  opacity: 0.7;
+}
+
+.night .ground,
+.night .scenery-piece {
+  filter: brightness(0.45);
+}
+
+.player-story {
+  position: absolute;
+  bottom: 148px;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.player-story .player-body {
+  width: 150px;
+}
+
+.player-story[hidden] {
+  display: none;
+}
+
 /* ---------- Haunted Zone: a dark page with a flashlight ---------- */
 .darkness {
   display: none;
@@ -1013,6 +1076,25 @@ body.zone-haunted,
     min-height: 66px;
     padding: 10px 32px 10px 16px;
     font-size: 1.1rem;
+  }
+
+  .story .message {
+    bottom: 20px;
+    min-height: 136px;
+  }
+
+  /* Move over, so the corner avatar does not cover the buttons. */
+  .story-buttons {
+    justify-content: flex-end;
+    gap: 18px;
+  }
+
+  .player-story {
+    bottom: 172px;
+  }
+
+  .player-story .player-body {
+    width: 100px;
   }
 
   .pokemon-character img {

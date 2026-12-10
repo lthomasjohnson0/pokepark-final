@@ -202,14 +202,14 @@ document.querySelector("#reset-button").addEventListener("click", resetProgress)
 // ---------- Player avatar ----------
 
 async function loadPlayer() {
-  const player = document.querySelector(".player");
-  const sprite = player.querySelector(".player-sprite");
-
   try {
     const pikachu = await fetchPokemon(PLAYER_ID);
-    // The avatar stays hidden until the sprite loads, so the hat never floats alone.
-    sprite.addEventListener("load", () => player.classList.add("player-ready"));
-    sprite.src = getSprite(pikachu);
+    document.querySelectorAll(".player").forEach((player) => {
+      const sprite = player.querySelector(".player-sprite");
+      // The avatar stays hidden until the sprite loads, so the hat never floats alone.
+      sprite.addEventListener("load", () => player.classList.add("player-ready"));
+      sprite.src = getSprite(pikachu);
+    });
   } catch (error) {
     console.error("Could not load the player avatar:", error);
   }
