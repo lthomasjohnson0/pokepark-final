@@ -62,7 +62,7 @@ function showIsland(island) {
 }
 
 async function drawMap() {
-  setPicture(document.querySelector("#sea"), "seaGround");
+  setPicture(document.querySelector("#water"), "seaGround");
   drawSky();
 
   try {

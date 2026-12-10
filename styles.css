@@ -170,6 +170,11 @@ h2 {
   padding: 14px 16px;
 }
 
+/* The start screen and the story do not show the bar. */
+.before-park .top-bar {
+  display: none;
+}
+
 .prism-count {
   display: flex;
   align-items: center;
@@ -247,8 +252,7 @@ h2 {
   align-items: center;
   justify-content: center;
   gap: 40px;
-  /* Fill the screen below the top bar. */
-  min-height: calc(100vh - 72px);
+  min-height: 100vh;
   padding: 24px 16px;
   text-align: center;
 }
@@ -400,8 +404,20 @@ h2 {
   gap: var(--gap);
   /* Keeps the bridges behind the islands but in front of the water. */
   isolation: isolate;
+  position: relative;
+  overflow: hidden;
   padding: 32px 36px 36px;
   background-color: #3c9ee6;
+}
+
+/* The water is its own layer behind everything. Sliding the whole layer is much
+   faster than moving its background, which would redraw the islands too. */
+.water {
+  position: absolute;
+  inset: 0 0 0 -64px;
+  z-index: -2;
+  animation: drift 5s steps(16) infinite;
+  will-change: transform;
 }
 
 .zone {
@@ -996,6 +1012,11 @@ body.zone-haunted,
   50% { transform: translateY(-4px); }
 }
 
+/* The water picture is 64 pixels wide on the map, so this loops perfectly. */
+@keyframes drift {
+  to { transform: translateX(64px); }
+}
+
 @keyframes blink {
   0% { opacity: 1; }
   60%, 100% { opacity: 0; }
@@ -1021,10 +1042,8 @@ body.zone-haunted,
     -webkit-text-stroke-width: 8px;
   }
 
-  /* The top bar is two lines tall on a phone. */
   .title-screen {
     gap: 32px;
-    min-height: calc(100vh - 116px);
   }
 
   .page-header {
