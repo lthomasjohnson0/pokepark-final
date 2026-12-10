@@ -191,6 +191,21 @@
     ]
   },
   "granite": {
+    "sky": ["#8a4f9c", "#d0608a", "#f58a66", "#ffb45e", "#ffdc8a"],
+    "horizon": 27,
+    "ground": "graniteGround",
+    "scenery": [
+      { "piece": "settingSun", "x": 70, "y": 25 },
+      { "piece": "mesas", "y": 29, "across": "all" },
+      { "piece": "ruins", "x": 24, "y": 48 },
+      { "piece": "pillar", "x": 48, "y": 40 },
+      { "piece": "pillar", "x": 62, "y": 40 },
+      { "piece": "brokenPillar", "x": 76, "y": 44 },
+      { "piece": "pillar", "x": 95, "y": 78 },
+      { "piece": "cactus", "x": 89, "y": 46 },
+      { "piece": "cactus", "x": 6, "y": 76 },
+      { "piece": "cactus", "x": 72, "y": 94 }
+    ],
     "pokemon": [
       { "id": 133 },
       { "id": 135 },
