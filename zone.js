@@ -216,10 +216,8 @@ async function loadZone() {
     document.title = `${title} | PokéPark Adventure`;
 
     const zone = zones[zoneName];
-    if (zone.scenery) {
-      horizon = zone.horizon;
-      drawScenery(scene, zone);
-    }
+    horizon = zone.horizon;
+    drawScenery(scene, zone);
 
     const entries = zone.pokemon.filter((entry) => entry.id !== PLAYER_ID);
     const allDetails = await Promise.all(entries.map((entry) => fetchPokemon(entry.id)));

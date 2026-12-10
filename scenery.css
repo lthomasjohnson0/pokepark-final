@@ -98,6 +98,26 @@
   100% { translate: 0 -440px; opacity: 0; }
 }
 
+/* ---------- Butterflies ---------- */
+.flutter {
+  animation: flap 400ms steps(2) infinite, flutter 9s ease-in-out infinite;
+}
+
+.flutter:nth-child(even) {
+  animation-duration: 400ms, 13s;
+}
+
+/* Squeezing the picture makes the wings look like they close. */
+@keyframes flap {
+  50% { scale: 0.4 1; }
+}
+
+@keyframes flutter {
+  25% { translate: 60px -30px; }
+  50% { translate: 110px 20px; }
+  75% { translate: 30px 45px; }
+}
+
 /* ---------- Phones ---------- */
 @media (max-width: 600px) {
   .scene {
