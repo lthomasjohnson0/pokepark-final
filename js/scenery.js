@@ -1883,7 +1883,7 @@ const SCENERY = {
   },
 };
 
-// ---------- Turning letters into an SVG picture ----------
+// ---------- Turning letters into a picture ----------
 
 const finishedPictures = {};
 
@@ -1894,17 +1894,23 @@ function getPicture(name) {
   }
 
   const { colors, pixels } = SCENERY[name];
-  let shapes = "";
+  const canvas = document.createElement("canvas");
+  canvas.width = pixels[0].length;
+  canvas.height = pixels.length;
+  const pen = canvas.getContext("2d");
+
   pixels.forEach((row, y) => {
-    // Find each run of the same letter, like "GGGG", and draw it as one rectangle.
-    for (const run of row.matchAll(/([^.])\1*/g)) {
-      shapes += `<rect x="${run.index}" y="${y}" width="${run[0].length}" height="1" fill="${colors[run[1]]}"/>`;
-    }
+    [...row].forEach((letter, x) => {
+      if (letter !== ".") {
+        pen.fillStyle = colors[letter];
+        pen.fillRect(x, y, 1, 1);
+      }
+    });
   });
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${pixels[0].length}" height="${pixels.length}"
-    viewBox="0 0 ${pixels[0].length} ${pixels.length}" shape-rendering="crispEdges">${shapes}</svg>`;
-  finishedPictures[name] = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  // Save it as a tiny PNG image. Browsers can move images around quickly, but an
+  // SVG made of hundreds of rectangles gets redrawn every time and causes lag.
+  finishedPictures[name] = `url("${canvas.toDataURL()}")`;
   return finishedPictures[name];
 }
 
@@ -1916,6 +1922,8 @@ function artPixels(amount) {
 function setPicture(element, name) {
   const { pixels } = SCENERY[name];
   element.style.backgroundImage = getPicture(name);
+  // Keep the pixels sharp when the picture is made bigger.
+  element.style.imageRendering = "pixelated";
   element.style.backgroundSize = `${artPixels(pixels[0].length)} ${artPixels(pixels.length)}`;
 }
 

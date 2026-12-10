@@ -453,6 +453,12 @@ h2 {
   );
 }
 
+/* A steady glow on the map. A pulsing one makes the browser redraw the whole
+   coast every frame, which causes lag. */
+.island .glowing {
+  animation: none;
+}
+
 /* The sign in front of each island. The arrow goes in its left side. */
 .zone-sign {
   --fill: var(--zone-color);
