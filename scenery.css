@@ -41,6 +41,24 @@
   pointer-events: none;
 }
 
+/* ---------- Beach: moving water ---------- */
+.waves {
+  animation: waves 5s steps(16) infinite;
+}
+
+.tide {
+  animation: tide 3s steps(4) infinite alternate;
+}
+
+/* The water picture is 32 pixels wide, so sliding it 32 pixels loops perfectly. */
+@keyframes waves {
+  to { background-position-x: calc(var(--pixel) * 32); }
+}
+
+@keyframes tide {
+  to { translate: 0 calc(var(--pixel) * 4); }
+}
+
 /* ---------- Phones ---------- */
 @media (max-width: 600px) {
   .scene {

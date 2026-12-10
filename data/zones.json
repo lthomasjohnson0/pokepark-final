@@ -40,6 +40,23 @@
     ]
   },
   "beach": {
+    "sky": ["#4fb4f4", "#7accf8", "#a8e2fb", "#c4ecfd"],
+    "horizon": 26,
+    "ground": "sandGround",
+    "scenery": [
+      { "piece": "water", "y": 27, "across": "all" },
+      { "piece": "foam", "y": 30, "across": "all" },
+      { "piece": "palmTree", "x": 10, "y": 50 },
+      { "piece": "palmTree", "x": 91, "y": 56 },
+      { "piece": "palmTree", "x": 3, "y": 92 },
+      { "piece": "rock", "x": 27, "y": 42 },
+      { "piece": "rock", "x": 74, "y": 39 },
+      { "piece": "rock", "x": 95, "y": 94 },
+      { "piece": "shell", "x": 34, "y": 66 },
+      { "piece": "orangeShell", "x": 62, "y": 58 },
+      { "piece": "shell", "x": 80, "y": 86 },
+      { "piece": "orangeShell", "x": 20, "y": 84 }
+    ],
     "pokemon": [
       { "id": 393 },
       { "id": 79 },
