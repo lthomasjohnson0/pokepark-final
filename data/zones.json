@@ -163,6 +163,20 @@
     ]
   },
   "haunted": {
+    "sky": ["#1a1030", "#2a1a48", "#3d2860", "#553878"],
+    "horizon": 40,
+    "ground": "hauntedGround",
+    "scenery": [
+      { "piece": "mansion", "x": 50, "y": 51 },
+      { "piece": "deadTree", "x": 13, "y": 54 },
+      { "piece": "deadTree", "x": 87, "y": 56 },
+      { "piece": "deadTree", "x": 96, "y": 92 },
+      { "piece": "gravestone", "x": 25, "y": 58 },
+      { "piece": "gravestone", "x": 75, "y": 60 },
+      { "piece": "gravestone", "x": 7, "y": 78 },
+      { "piece": "gravestone", "x": 17, "y": 82 },
+      { "piece": "gravestone", "x": 80, "y": 88 }
+    ],
     "pokemon": [
       { "id": 92 },
       { "id": 93 },

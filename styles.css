@@ -612,8 +612,8 @@ button:focus-visible {
   /* A clear circle around the pointer. zone.js updates --light-x and --light-y. */
   background: radial-gradient(
     circle at var(--light-x, 50%) var(--light-y, 60%),
-    rgba(255, 236, 150, 0.12) 60px,
-    rgba(9, 5, 26, 0.97) 150px
+    rgba(255, 236, 150, 0.08) 80px,
+    rgba(9, 5, 26, 0.9) 180px
   );
   pointer-events: none;
 }
