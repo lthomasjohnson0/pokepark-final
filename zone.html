@@ -6,7 +6,9 @@
   <title>PokéPark Adventure</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="scenery.css">
   <script src="shared.js" defer></script>
+  <script src="js/scenery.js" defer></script>
   <script src="zone.js" defer></script>
 </head>
 <body>
@@ -19,9 +21,10 @@
       <p>Click a Pokémon to make a friend. The ones with a star want a chase!</p>
     </header>
 
-    <section id="scene" class="scene" aria-label="Pokémon in this zone">
+    <div class="scene-frame">
       <p id="message" class="message" role="status">Looking for Pokémon...</p>
-    </section>
+      <section id="scene" class="scene" aria-label="Pokémon in this zone"></section>
+    </div>
 
     <aside id="info-card" class="info-card" aria-label="Selected Pokémon" hidden>
       <button id="close-card" class="close-button" type="button" aria-label="Close card">&times;</button>

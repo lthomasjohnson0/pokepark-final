@@ -19,9 +19,17 @@ let chase = null;
 
 // ---------- Moving around ----------
 
+// How far up the scene the ground goes, in percent. Each zone sets its own.
+let horizon = 25;
+
 function moveToRandomSpot(character) {
-  character.style.left = `${12 + Math.random() * 76}%`;
-  character.style.top = `${24 + Math.random() * 62}%`;
+  // y is where the Pokémon's feet are. It stays on the ground, below the horizon.
+  const highest = horizon + 12;
+  const y = highest + Math.random() * (97 - highest);
+  character.style.left = `${8 + Math.random() * 84}%`;
+  character.style.top = `${y}%`;
+  // Lower on the screen means closer to you, so it goes in front of more scenery.
+  character.style.zIndex = Math.round((y / 100) * scene.clientHeight);
 }
 
 function moveEveryone() {
@@ -159,6 +167,10 @@ function addCharacter(details, challenge) {
   character.type = "button";
 
   const sprite = document.createElement("img");
+  // Show the sprite at double size, so its pixels stay chunky like the scenery.
+  sprite.addEventListener("load", () => {
+    sprite.style.setProperty("--sprite-width", sprite.naturalWidth);
+  });
   sprite.src = getSprite(details);
   sprite.alt = "";
 
@@ -166,7 +178,7 @@ function addCharacter(details, challenge) {
   name.className = "name-tag";
   name.textContent = getName(details);
 
-  character.append(sprite, name);
+  character.append(name, sprite);
 
   if (challenge) {
     const star = document.createElement("span");
@@ -203,7 +215,13 @@ async function loadZone() {
     document.querySelector("#zone-title").textContent = title;
     document.title = `${title} | PokéPark Adventure`;
 
-    const entries = zones[zoneName].filter((entry) => entry.id !== PLAYER_ID);
+    const zone = zones[zoneName];
+    if (zone.scenery) {
+      horizon = zone.horizon;
+      drawScenery(scene, zone);
+    }
+
+    const entries = zone.pokemon.filter((entry) => entry.id !== PLAYER_ID);
     const allDetails = await Promise.all(entries.map((entry) => fetchPokemon(entry.id)));
     allDetails.forEach((details, index) => {
       addCharacter(details, entries[index].challenge === true);

@@ -1,0 +1,49 @@
+/* Styles for the pixel-art scenery made by js/scenery.js. */
+
+.scene {
+  /* How big one art pixel is on the screen. */
+  --pixel: 3px;
+}
+
+.sky,
+.ground,
+.path-layer {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.sky {
+  top: 0;
+}
+
+.ground {
+  bottom: 0;
+}
+
+/* The four shadows draw one edge around the whole path, even where tiles join. */
+.path-layer {
+  top: 0;
+  bottom: 0;
+  filter:
+    drop-shadow(var(--pixel) 0 0 #a97f48)
+    drop-shadow(calc(var(--pixel) * -1) 0 0 #a97f48)
+    drop-shadow(0 var(--pixel) 0 #a97f48)
+    drop-shadow(0 calc(var(--pixel) * -1) 0 #a97f48);
+}
+
+/* left and top point at the middle of the piece's bottom edge. */
+.scenery-piece {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  /* Clicks go through scenery to the Pokémon behind it. */
+  pointer-events: none;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  .scene {
+    --pixel: 2px;
+  }
+}

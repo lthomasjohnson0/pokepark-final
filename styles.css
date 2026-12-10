@@ -423,9 +423,15 @@ button:focus-visible {
 }
 
 /* ---------- Zone page ---------- */
+.scene-frame {
+  position: relative;
+}
+
 .scene {
   position: relative;
-  height: 500px;
+  /* Keeps the depth numbers inside the scene, away from the rest of the page. */
+  isolation: isolate;
+  height: 520px;
   overflow: hidden;
   border: 8px solid #ffffff;
   border-radius: 36px;
@@ -436,7 +442,7 @@ button:focus-visible {
 /* The message bubble at the top of the scene. */
 .message {
   position: absolute;
-  top: 12px;
+  top: 20px;
   left: 50%;
   z-index: 6;
   width: max-content;
@@ -456,19 +462,38 @@ button:focus-visible {
   position: absolute;
   display: grid;
   justify-items: center;
-  width: 112px;
-  padding: 4px;
+  min-width: 64px;
+  padding: 0;
   border: 0;
   border-radius: 20px;
   background: transparent;
   color: var(--ink);
   cursor: pointer;
   font: inherit;
-  transform: translate(-50%, -50%);
-  transition: left 2.5s ease-in-out, top 2.5s ease-in-out;
+  /* left and top point at the Pokémon's feet. */
+  transform: translate(-50%, -100%);
+  /* z-index slides along with top, so depth stays right while it walks. */
+  transition: left 2.5s ease-in-out, top 2.5s ease-in-out, z-index 2.5s ease-in-out;
 }
 
-.pokemon-character img,
+.pokemon-character img {
+  width: calc(var(--sprite-width, 44) * 2px);
+  max-width: 130px;
+  image-rendering: pixelated;
+}
+
+/* A shadow on the ground under its feet. */
+.pokemon-character::after {
+  position: absolute;
+  bottom: -5px;
+  z-index: -1;
+  width: 56px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.22);
+  content: "";
+}
+
 .friends-grid img,
 .pavilion-friend img,
 .info-card img {
@@ -496,8 +521,8 @@ button:focus-visible {
 /* The star on Pokémon that want a chase. */
 .challenge-star {
   position: absolute;
-  top: -6px;
-  right: 6px;
+  top: 12px;
+  right: -8px;
   color: #ffc91f;
   font-size: 2rem;
   line-height: 1;
@@ -514,7 +539,8 @@ button:focus-visible {
 }
 
 .chasing .chase-target {
-  z-index: 2;
+  /* Stay in front of the scenery so the chase is fair. */
+  z-index: 1000 !important;
   opacity: 1;
   pointer-events: auto;
   transition-duration: 450ms;
@@ -571,11 +597,6 @@ button:focus-visible {
   font-size: 1.3rem;
   font-weight: 800;
   line-height: 1;
-}
-
-/* ---------- Meadow scenery ---------- */
-.zone-meadow .scene {
-  background: url("images/meadow.svg") center / cover;
 }
 
 /* ---------- Haunted Zone: a dark page with a flashlight ---------- */
@@ -654,6 +675,16 @@ body.zone-haunted,
 
   .zone {
     min-height: 110px;
+  }
+
+  .pokemon-character img {
+    width: calc(var(--sprite-width, 44) * 1.5px);
+    max-width: 100px;
+  }
+
+  .name-tag {
+    padding: 0 8px;
+    font-size: 0.75rem;
   }
 
   .player-big .player-body {
