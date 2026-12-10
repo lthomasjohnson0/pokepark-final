@@ -132,6 +132,23 @@
     ]
   },
   "lava": {
+    "sky": ["#3a0a12", "#5e1418", "#8e2418"],
+    "horizon": 24,
+    "ground": "lavaGround",
+    "scenery": [
+      { "piece": "lavaWall", "y": 27, "across": "all" },
+      { "piece": "lavaCrack", "x": 20, "y": 52 },
+      { "piece": "lavaCrack", "x": 56, "y": 64 },
+      { "piece": "lavaCrack", "x": 82, "y": 48 },
+      { "piece": "lavaCrack", "x": 34, "y": 90 },
+      { "piece": "lavaCrack", "x": 80, "y": 93 },
+      { "piece": "charredRock", "x": 8, "y": 40 },
+      { "piece": "charredRock", "x": 42, "y": 38 },
+      { "piece": "charredRock", "x": 93, "y": 70 },
+      { "piece": "charredRock", "x": 12, "y": 82 },
+      { "piece": "charredRock", "x": 66, "y": 40 }
+    ],
+    "particles": { "piece": "ember", "count": 18, "motion": "rising" },
     "pokemon": [
       { "id": 4 },
       { "id": 37 },

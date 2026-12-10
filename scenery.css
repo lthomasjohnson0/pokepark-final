@@ -85,6 +85,19 @@
   to { filter: drop-shadow(0 0 20px var(--glow)) brightness(1.2); }
 }
 
+/* ---------- Lava: rising embers ---------- */
+.rising {
+  top: 100%;
+  animation: rising linear infinite;
+}
+
+@keyframes rising {
+  25% { margin-left: 12px; }
+  50% { margin-left: -6px; }
+  75% { margin-left: 10px; opacity: 1; }
+  100% { translate: 0 -440px; opacity: 0; }
+}
+
 /* ---------- Phones ---------- */
 @media (max-width: 600px) {
   .scene {
