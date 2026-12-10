@@ -75,6 +75,16 @@
   to { translate: 40px 540px; }
 }
 
+/* ---------- Glowing pieces ---------- */
+.glowing {
+  filter: drop-shadow(0 0 10px var(--glow));
+  animation: glowing 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowing {
+  to { filter: drop-shadow(0 0 20px var(--glow)) brightness(1.2); }
+}
+
 /* ---------- Phones ---------- */
 @media (max-width: 600px) {
   .scene {

@@ -102,6 +102,22 @@
     ]
   },
   "cavern": {
+    "sky": ["#14131f", "#1d1c2c"],
+    "horizon": 26,
+    "ground": "stoneGround",
+    "scenery": [
+      { "piece": "stoneWall", "y": 28, "across": "all" },
+      { "piece": "blueCrystal", "x": 10, "y": 44 },
+      { "piece": "pinkCrystal", "x": 88, "y": 50 },
+      { "piece": "blueCrystal", "x": 70, "y": 38 },
+      { "piece": "pinkCrystal", "x": 27, "y": 94 },
+      { "piece": "lantern", "x": 35, "y": 40 },
+      { "piece": "lantern", "x": 58, "y": 40 },
+      { "piece": "lantern", "x": 95, "y": 90 },
+      { "piece": "rock", "x": 20, "y": 40 },
+      { "piece": "rock", "x": 5, "y": 76 },
+      { "piece": "rock", "x": 78, "y": 88 }
+    ],
     "pokemon": [
       { "id": 304 },
       { "id": 443, "challenge": true },
