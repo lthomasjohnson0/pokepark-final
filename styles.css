@@ -158,6 +158,31 @@ h2 {
   margin-bottom: 24px;
 }
 
+/* The row of buttons above a zone: back, park map, forward. */
+.zone-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 20px;
+}
+
+.zone-link { --button: #7cc4f8; }
+
+.zone-link[hidden] {
+  display: none;
+}
+
+/* A zone that is still locked has no address, so it looks switched off. */
+.zone-link:not([href]) {
+  --button: #d8dce4;
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.zone-link:not([href])::before {
+  display: none;
+}
+
 /* ---------- Top bar ---------- */
 .top-bar {
   display: flex;

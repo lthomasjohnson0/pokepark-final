@@ -16,7 +16,11 @@
   <!-- One page for every zone. The link says which one, like zone.html?zone=meadow -->
   <div class="darkness"></div>
   <main class="page">
-    <a class="back-link" href="map.html">&larr; Back to the park map</a>
+    <nav class="zone-links" aria-label="Park">
+      <a id="previous-zone" class="back-link zone-link" hidden></a>
+      <a class="back-link" href="map.html">Park map</a>
+      <a id="next-zone" class="back-link zone-link" hidden></a>
+    </nav>
     <header class="page-header">
       <h1 id="zone-title">Zone</h1>
       <p>Click a Pokémon to make a friend. The ones with a star want a chase!</p>

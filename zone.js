@@ -204,6 +204,40 @@ function showProgress() {
     + `Friends here: ${countFriendsIn(zoneName)} / ${zones[zoneName].pokemon.length}.`;
 }
 
+// ---------- Buttons to the zones before and after this one ----------
+
+// A link with no address cannot be clicked, so that is how a closed place stays closed.
+function setZoneLink(link, text, address, open) {
+  link.hidden = false;
+  if (open) {
+    link.textContent = text;
+    link.href = address;
+  } else {
+    link.textContent = `${text} (locked)`;
+    link.removeAttribute("href");
+  }
+}
+
+function showZoneLinks() {
+  const names = Object.keys(zones);
+  const place = names.indexOf(zoneName);
+  const previous = names[place - 1];
+  const next = names[place + 1];
+  const nextLink = document.querySelector("#next-zone");
+
+  // The first zone has nothing before it, so its back button stays hidden.
+  if (previous) {
+    const previousLink = document.querySelector("#previous-zone");
+    setZoneLink(previousLink, `← ${getZoneTitle(previous)}`, `zone.html?zone=${previous}`, isZoneOpen(previous));
+  }
+  // After the last zone comes the Sky Pavilion.
+  if (next) {
+    setZoneLink(nextLink, `${getZoneTitle(next)} →`, `zone.html?zone=${next}`, isZoneOpen(next));
+  } else {
+    setZoneLink(nextLink, "Sky Pavilion →", "pavilion.html", isPavilionOpen());
+  }
+}
+
 // What to add to the "is now your friend!" message.
 function getReward(piecesBefore) {
   if (countPiecesIn(zoneName) === piecesBefore) {
@@ -226,6 +260,7 @@ function befriend(pokemon) {
   if (addFriend(pokemon.details.id)) {
     showMessage(`${name} is now your friend!${getReward(piecesBefore)}`);
     showProgress();
+    showZoneLinks();
     if (hasTrophy()) {
       trophyPanel.showModal();
     }
@@ -359,6 +394,7 @@ async function loadZone() {
     document.querySelector("#zone-title").textContent = title;
     document.title = `${title} | PokéPark Adventure`;
     showProgress();
+    showZoneLinks();
 
     const zone = zones[zoneName];
     horizon = zone.horizon;
