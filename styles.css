@@ -754,6 +754,11 @@ h2 {
   transition: left 2.5s ease-in-out, top 2.5s ease-in-out, z-index 2.5s ease-in-out;
 }
 
+/* Hidden until zone.js has found everyone a spot. */
+#scene:not(.ready) .pokemon-character {
+  visibility: hidden;
+}
+
 .pokemon-character img {
   width: calc(var(--sprite-width, 44) * 2px);
   max-width: 130px;
@@ -989,9 +994,10 @@ body.zone-haunted,
   color: #e6ddff;
 }
 
-/* On a phone, dragging a finger here moves the light instead of the page. */
+/* On a phone, tapping or dragging sideways moves the light. Dragging up or down
+   still scrolls, because the scene can fill the whole screen. */
 .zone-haunted .scene {
-  touch-action: none;
+  touch-action: pan-y;
 }
 
 /* ---------- Animations ---------- */
@@ -1026,6 +1032,19 @@ body.zone-haunted,
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
+  }
+}
+
+/* ---------- Tablets ---------- */
+@media (max-width: 900px) {
+  /* Taller, so everyone has room on a narrower screen. */
+  #scene {
+    height: 680px;
+  }
+
+  .pokemon-character img {
+    width: calc(var(--sprite-width, 44) * 1.5px);
+    max-width: 100px;
   }
 }
 
@@ -1135,9 +1154,16 @@ body.zone-haunted,
     width: 100px;
   }
 
+  /* The Haunted Zone has the least ground, so it needs a bit more. */
+  .zone-haunted #scene {
+    height: 740px;
+  }
+
   .pokemon-character img {
-    width: calc(var(--sprite-width, 44) * 1.5px);
-    max-width: 100px;
+    width: calc(var(--sprite-width, 44) * 1.25px);
+    max-width: 70px;
+    max-height: 70px;
+    object-fit: contain;
   }
 
   .name-tag {
