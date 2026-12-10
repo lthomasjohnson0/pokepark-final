@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PokéPark Adventure</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="scenery.css">
   <script src="shared.js" defer></script>
@@ -22,7 +22,11 @@
     </header>
 
     <div class="scene-frame">
-      <p id="message" class="message" role="status">Looking for Pokémon...</p>
+      <div id="message" class="message">
+        <!-- The typed words are for looking at. Screen readers get the whole sentence at once. -->
+        <span id="typed-message" aria-hidden="true">Looking for Pokémon...</span>
+        <span id="spoken-message" class="screen-reader-text" role="status"></span>
+      </div>
       <section id="scene" class="scene" aria-label="Pokémon in this zone"></section>
     </div>
 
@@ -32,7 +36,7 @@
       <div>
         <h2 id="info-name"></h2>
         <p id="info-types"></p>
-        <button id="befriend-button" class="glossy-button" type="button">Befriend</button>
+        <button id="befriend-button" class="menu-button" type="button">Befriend</button>
       </div>
     </aside>
 

@@ -7,6 +7,8 @@ const CHASE_ZIP_TIME = 1800;
 
 const scene = document.querySelector("#scene");
 const message = document.querySelector("#message");
+const typedMessage = document.querySelector("#typed-message");
+const spokenMessage = document.querySelector("#spoken-message");
 const infoCard = document.querySelector("#info-card");
 const infoSprite = document.querySelector("#info-sprite");
 const infoName = document.querySelector("#info-name");
@@ -18,6 +20,34 @@ const closeButton = document.querySelector("#close-card");
 let selected = null;
 // The chase happening right now, or null if there is none.
 let chase = null;
+
+// ---------- Dialogue box ----------
+
+// How long each letter takes, in milliseconds.
+const LETTER_TIME = 30;
+let typingTimer = null;
+
+// Types the text one letter at a time. Pass false to show it all at once.
+function showMessage(text, typeItOut = true) {
+  // Stop typing the last message, if it was not finished.
+  clearInterval(typingTimer);
+  message.classList.remove("finished");
+  spokenMessage.textContent = text;
+
+  let lettersShown = typeItOut ? 0 : text.length;
+  function showLetters() {
+    typedMessage.textContent = text.slice(0, lettersShown);
+    if (lettersShown >= text.length) {
+      clearInterval(typingTimer);
+      // This class turns on the blinking arrow.
+      message.classList.add("finished");
+    }
+    lettersShown += 1;
+  }
+
+  typingTimer = setInterval(showLetters, LETTER_TIME);
+  showLetters();
+}
 
 // ---------- Moving around ----------
 
@@ -78,7 +108,7 @@ function clickPokemon(pokemon) {
     return;
   }
   playCry(pokemon.details);
-  message.textContent = `You met ${getName(pokemon.details)}!`;
+  showMessage(`You met ${getName(pokemon.details)}!`);
   showCard(pokemon);
 }
 
@@ -93,9 +123,9 @@ function clickBefriend() {
 function befriend(pokemon) {
   const name = getName(pokemon.details);
   if (addFriend(pokemon.details.id)) {
-    message.textContent = `${name} is now your friend!`;
+    showMessage(`${name} is now your friend!`);
   } else {
-    message.textContent = `Your browser could not save ${name}.`;
+    showMessage(`Your browser could not save ${name}.`);
   }
   showCard(pokemon);
 }
@@ -117,7 +147,8 @@ function startChase(pokemon) {
 
 function showChaseScore() {
   const name = getName(chase.pokemon.details);
-  message.textContent = `Chase ${name}! ${chase.hits} / ${CHASE_HITS} clicks, ${chase.secondsLeft}s left`;
+  // The timer changes every second, so there is no time to type it out.
+  showMessage(`Chase ${name}! ${chase.hits} / ${CHASE_HITS} clicks, ${chase.secondsLeft}s left`, false);
 }
 
 function tickChase() {
@@ -156,7 +187,7 @@ function endChase(won) {
     playCry(pokemon.details);
     befriend(pokemon);
   } else {
-    message.textContent = `${getName(pokemon.details)} got away! Try again.`;
+    showMessage(`${getName(pokemon.details)} got away! Try again.`);
     showCard(pokemon);
   }
 }
@@ -227,10 +258,10 @@ async function loadZone() {
       addCharacter(details, entries[index].challenge === true);
     });
 
-    message.textContent = `${entries.length} Pokémon are playing here!`;
+    showMessage(`${entries.length} Pokémon are playing here!`);
     setInterval(moveEveryone, 3000);
   } catch (error) {
-    message.textContent = `Unable to load this zone: ${error.message}`;
+    showMessage(`Unable to load this zone: ${error.message}`);
   }
 }
 

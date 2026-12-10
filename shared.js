@@ -70,7 +70,7 @@ function playCry(details) {
 document.body.insertAdjacentHTML("afterbegin", `
   <div class="top-bar">
     <p class="prism-count"><img src="images/prism.svg" alt=""> Prism pieces: <span id="prism-pieces"></span></p>
-    <button id="friends-button" class="glossy-button" type="button">Friend List</button>
+    <button id="friends-button" class="menu-button" type="button">Friend List</button>
     <button id="reset-button" class="reset-button" type="button">Reset progress</button>
   </div>
   <dialog id="friends-panel" class="friends-panel" aria-labelledby="friends-title">

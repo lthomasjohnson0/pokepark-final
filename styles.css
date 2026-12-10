@@ -1,12 +1,16 @@
-/* ---------- Colors used across the site ---------- */
+/* ---------- Colors and shapes used across the site ---------- */
 :root {
-  --sky: #34beed;
-  --ink: #245168;
-  --ink-soft: #426778;
-  --edge: #b9cbd4;
-  --shadow: 0 6px 12px rgba(36, 81, 104, 0.25);
-  /* A white shine on the top half makes things look like glossy plastic. */
-  --gloss: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.2) 48%, rgba(255, 255, 255, 0) 50%);
+  --ink: #283048;
+  --ink-soft: #505a74;
+  --cream: #fffbea;
+  --line: #7ba3d8;
+  --shade: #28304866;
+
+  /* An arrow made of square steps, like a menu cursor. */
+  --arrow: polygon(
+    0 0, 25% 0, 25% 14%, 50% 14%, 50% 29%, 75% 29%, 75% 43%, 100% 43%,
+    100% 57%, 75% 57%, 75% 71%, 50% 71%, 50% 86%, 25% 86%, 25% 100%, 0 100%
+  );
 }
 
 * {
@@ -16,56 +20,140 @@
 body {
   margin: 0;
   min-height: 100vh;
-  /* Thin stripes over white and sky blue, like the Wii menu. */
+  /* Flat checkerboard in the zone's color. Other pages use sky blue. */
   background:
-    repeating-linear-gradient(rgba(255, 255, 255, 0.5) 0 2px, transparent 2px 5px),
-    linear-gradient(#ffffff 35%, var(--zone-color, #aee4f8)) fixed;
+    repeating-conic-gradient(rgba(255, 255, 255, 0.22) 0 25%, transparent 0 50%) 0 0 / 32px 32px
+    var(--zone-color, #aee4f8);
   color: var(--ink);
-  font-family: "M PLUS Rounded 1c", "Arial Rounded MT Bold", Arial, sans-serif;
-  font-weight: 500;
+  font-family: "Pixelify Sans", "Courier New", monospace;
+  font-size: 1.1rem;
+  font-weight: 400;
+  /* This font squeezes "fi" and "fl" together, which is hard to read. */
+  font-variant-ligatures: none;
 }
 
-a:focus-visible,
-button:focus-visible {
-  outline: 4px solid #ff9d2e;
-  outline-offset: 3px;
+h1,
+h2 {
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
-/* ---------- Glossy buttons ---------- */
+/* ---------- Text boxes ---------- */
+/* Every box on the site shares this look. The shadows have no blur. The first
+   four draw a thick outline that skips the corners, which makes them stepped.
+   The "inset" ones draw the thin inner border. The last two are the hard shadow. */
+.top-bar,
+.page-header,
+.friends-panel,
+.info-card,
+.message,
+.scene-frame,
+.player-big,
+.player-corner,
+.pavilion-friend,
+.zone {
+  --fill: var(--cream);
+  border: 0;
+  border-radius: 0;
+  background-color: var(--fill);
+  box-shadow:
+    0 -4px 0 var(--ink),
+    0 4px 0 var(--ink),
+    -4px 0 0 var(--ink),
+    4px 0 0 var(--ink),
+    inset 0 0 0 4px var(--fill),
+    inset 0 0 0 6px var(--line),
+    4px 8px 0 var(--shade),
+    8px 4px 0 var(--shade);
+}
+
+/* ---------- Buttons ---------- */
+/* Flat colored blocks. The left padding leaves room for the arrow. */
 .start-button,
 .back-link,
-.glossy-button {
+.menu-button,
+.reset-button,
+.close-button {
+  --button: #7cc4f8;
+  position: relative;
   display: inline-block;
-  border: 4px solid var(--sky);
-  border-radius: 999px;
-  background: var(--gloss), linear-gradient(#f4fbfe, #cfe9f4);
-  box-shadow: var(--shadow);
+  padding: 6px 18px 6px 30px;
+  border: 0;
+  border-radius: 0;
+  background: var(--button);
+  box-shadow:
+    0 -3px 0 var(--ink),
+    0 3px 0 var(--ink),
+    -3px 0 0 var(--ink),
+    3px 0 0 var(--ink),
+    3px 6px 0 var(--shade),
+    6px 3px 0 var(--shade);
   color: var(--ink);
   cursor: pointer;
   font: inherit;
-  font-weight: 800;
+  font-weight: 600;
   text-decoration: none;
 }
 
-.back-link {
-  margin-bottom: 20px;
-  padding: 8px 20px;
-}
+.start-button { --button: #ffd02e; }
+.back-link { --button: #ffd02e; }
+.info-card .menu-button { --button: #7ed867; }
+.reset-button { --button: #d8dce4; }
+.close-button { --button: #ff8a7a; }
 
-.glossy-button {
-  padding: 6px 20px;
-}
-
-.back-link:hover,
-.glossy-button:hover:enabled {
-  animation: pop 350ms ease;
-}
-
-.glossy-button:disabled {
-  border-color: var(--edge);
-  box-shadow: none;
+.menu-button:disabled {
+  --button: #d8dce4;
   color: var(--ink-soft);
   cursor: default;
+}
+
+/* The arrow is always there, but only shows when you point at a button. */
+.start-button::before,
+.back-link::before,
+.menu-button::before,
+.reset-button::before,
+.close-button::before,
+.zone::before,
+.pavilion-friend::before {
+  position: absolute;
+  top: calc(50% - 7px);
+  left: 12px;
+  width: 8px;
+  height: 14px;
+  background: var(--ink);
+  clip-path: var(--arrow);
+  content: "";
+  visibility: hidden;
+}
+
+.start-button:is(:hover, :focus-visible)::before,
+.back-link:is(:hover, :focus-visible)::before,
+.menu-button:is(:hover, :focus-visible):enabled::before,
+.reset-button:is(:hover, :focus-visible)::before,
+.close-button:is(:hover, :focus-visible)::before,
+.zone:any-link:is(:hover, :focus-visible)::before,
+.pavilion-friend:is(:hover, :focus-visible):enabled::before {
+  visibility: visible;
+}
+
+/* The arrow shows which one is selected, so these do not need an outline. */
+.start-button:focus-visible,
+.back-link:focus-visible,
+.menu-button:focus-visible,
+.reset-button:focus-visible,
+.close-button:focus-visible,
+.zone:focus-visible,
+.pavilion-friend:focus-visible {
+  outline: none;
+}
+
+.pokemon-character:focus-visible {
+  outline: 4px solid #e8433f;
+}
+
+.back-link {
+  margin-bottom: 24px;
 }
 
 /* ---------- Top bar ---------- */
@@ -74,20 +162,18 @@ button:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px 14px;
-  min-height: 72px;
-  padding: 12px 16px;
-  border-bottom: 4px solid var(--sky);
-  background: linear-gradient(#ffffff, #e9f3f7);
-  box-shadow: 0 3px 8px rgba(36, 81, 104, 0.2);
+  gap: 12px 20px;
+  min-height: 68px;
+  margin-bottom: 4px;
+  padding: 14px 16px;
 }
 
 .prism-count {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   margin: 0;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .prism-count img {
@@ -95,52 +181,42 @@ button:focus-visible {
 }
 
 .reset-button {
-  padding: 4px 12px;
-  border: 2px solid var(--edge);
-  border-radius: 999px;
-  background: #ffffff;
-  color: var(--ink-soft);
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.8rem;
+  padding-block: 4px;
+  font-size: 0.9rem;
 }
 
 /* ---------- Friend List panel ---------- */
 .friends-panel {
-  width: min(680px, calc(100% - 32px));
+  width: min(680px, calc(100% - 40px));
   max-height: 80vh;
-  padding: 20px;
-  border: 6px solid var(--sky);
-  border-radius: 36px;
-  background: linear-gradient(#ffffff 50%, #e4f6fd);
-  box-shadow: var(--shadow);
+  padding: 24px;
   color: var(--ink);
   text-align: center;
 }
 
 .friends-panel[open] {
-  animation: pop 350ms ease;
+  animation: pop 300ms steps(2);
 }
 
 .friends-panel::backdrop {
-  background: rgba(36, 81, 104, 0.55);
+  background: rgba(40, 48, 72, 0.6);
 }
 
 .friends-panel h2 {
-  margin: 0;
-  font-weight: 800;
+  margin: 4px 40px 0;
+  font-size: 1.25rem;
 }
 
 .friends-panel p {
-  margin: 4px 0 16px;
+  margin: 8px 0 16px;
 }
 
 .friends-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-  gap: 14px 8px;
+  gap: 18px 8px;
   margin: 0;
-  padding: 0;
+  padding: 0 0 6px;
   list-style: none;
 }
 
@@ -155,40 +231,47 @@ button:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 32px;
+  gap: 40px;
   /* Fill the screen below the top bar. */
   min-height: calc(100vh - 72px);
   padding: 24px 16px;
   text-align: center;
 }
 
+/* An old game logo: thick hard outline, then a solid shadow with no blur. */
 .game-title {
   margin: 0;
-  color: var(--sky);
-  font-size: clamp(2rem, 7vw, 3.6rem);
-  font-weight: 800;
-  line-height: 1;
-  /* White outline, then a blue edge underneath, like a sticker. */
-  -webkit-text-stroke: 10px #ffffff;
+  color: #ffffff;
+  font-size: 40px;
+  line-height: 1.3;
+  -webkit-text-stroke: 8px var(--ink);
   paint-order: stroke fill;
-  filter: drop-shadow(0 4px 0 #1689b5) drop-shadow(0 8px 8px rgba(36, 81, 104, 0.25));
+  filter: drop-shadow(6px 6px 0 #e8433f);
 }
 
 .game-title span {
   display: block;
-  color: #ffb71c;
-  font-size: 1.6em;
+  color: #ffd02e;
+  font-size: 72px;
+  -webkit-text-stroke-width: 12px;
 }
 
 .start-button {
-  padding: 16px 52px;
-  border-width: 6px;
-  font-size: clamp(1.5rem, 5vw, 2rem);
-  animation: bounce 1.2s ease-in-out infinite;
+  padding: 14px 40px 14px 48px;
+  font-size: 1.6rem;
 }
 
-.start-button:hover {
-  background: var(--gloss), linear-gradient(#e2f7ff, #8fdcf7);
+.start-button::before {
+  left: 22px;
+}
+
+.title-screen .start-button {
+  animation: blink 1.2s steps(1) infinite;
+}
+
+/* Stop blinking while it is selected, so the arrow is easy to see. */
+.title-screen .start-button:is(:hover, :focus-visible) {
+  animation: none;
 }
 
 /* ---------- Player avatar (Pikachu and hat) ---------- */
@@ -221,27 +304,31 @@ button:focus-visible {
   width: 36%;
 }
 
+/* Two flat colors: sky on top and grass below. They stop inside the border. */
+.player-big,
+.player-corner {
+  background-image: linear-gradient(#9adcf8 70%, #94d873 70%);
+  background-clip: content-box;
+}
+
 .player-big {
-  padding: 24px 44px;
-  border: 8px solid #ffffff;
-  border-radius: 48px;
-  background: var(--gloss), linear-gradient(#8edcf8, #d3f3c0);
-  box-shadow: 0 0 0 4px var(--edge), 0 12px 20px rgba(36, 81, 104, 0.3);
+  padding: 8px;
+}
+
+.player-big .player-body {
+  margin: 24px 44px;
 }
 
 .player-corner {
   position: fixed;
-  bottom: 14px;
-  left: 14px;
+  bottom: 18px;
+  left: 18px;
   z-index: 10;
   display: grid;
   place-items: center;
   width: 100px;
   height: 100px;
-  border: 5px solid #ffffff;
-  border-radius: 50%;
-  background: var(--gloss), linear-gradient(#8edcf8, #d3f3c0);
-  box-shadow: 0 0 0 3px var(--sky), var(--shadow);
+  padding: 6px;
   /* Clicks pass through, so the avatar never blocks a button. */
   pointer-events: none;
 }
@@ -251,7 +338,7 @@ button:focus-visible {
 }
 
 .player-corner.player-ready {
-  animation: pop 500ms ease;
+  animation: pop 400ms steps(2);
 }
 
 /* ---------- Page layout ---------- */
@@ -259,59 +346,46 @@ button:focus-visible {
   width: min(900px, calc(100% - 32px));
   margin: 0 auto;
   /* Extra space at the bottom leaves room for the corner avatar. */
-  padding: 32px 0 136px;
+  padding: 28px 0 140px;
 }
 
+/* The title sign at the top of each page. */
 .page-header {
-  margin-bottom: 28px;
+  width: fit-content;
+  margin: 0 auto 32px;
+  padding: 16px 28px;
   text-align: center;
 }
 
 .page-header h1 {
-  margin: 4px 0 10px;
-  color: #147ca4;
-  font-size: clamp(2rem, 6vw, 3rem);
-  font-weight: 800;
-  line-height: 1.1;
+  margin: 4px 0 8px;
+  font-size: 1.75rem;
 }
 
 .page-header p {
   margin: 0;
 }
 
-.page-header .eyebrow {
-  font-weight: 800;
-}
-
-/* ---------- Park map: zones look like Wii channels ---------- */
+/* ---------- Park map ---------- */
 .park-map {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  gap: 26px;
 }
 
 .zone {
+  --fill: var(--zone-color);
+  --line: var(--cream);
+  position: relative;
   display: grid;
-  min-height: 130px;
-  padding: 8px;
+  min-height: 120px;
+  padding: 12px 24px;
   place-items: center;
-  border: 6px solid #ffffff;
-  border-radius: 28px;
-  background-color: var(--zone-color);
-  background-image: var(--gloss);
-  background-origin: border-box;
-  box-shadow: 0 0 0 3px var(--edge), var(--shadow);
-  color: #233b47;
-  font-size: 1.1rem;
-  font-weight: 800;
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 600;
   text-align: center;
   text-decoration: none;
-}
-
-.zone:hover,
-.zone:focus-visible {
-  box-shadow: 0 0 0 5px var(--sky), 0 10px 18px rgba(36, 81, 104, 0.3);
-  animation: pop 350ms ease;
 }
 
 /* Each zone's color. The map tiles and the zone pages both use these. */
@@ -326,20 +400,25 @@ button:focus-visible {
 
 /* The Sky Pavilion is one wide tile under the zones. */
 .pavilion-tile {
+  --zone-color: #fff2b0;
   grid-column: 1 / -1;
   align-content: center;
-  background-image: var(--gloss), linear-gradient(90deg, #ff9fca, #ffd45c, #8fd65a, #86daf5, #bda2e6);
-  font-size: 1.4rem;
+  gap: 6px;
+  /* Five flat stripes, one for each color in the rainbow. */
+  background-image: linear-gradient(
+    90deg,
+    #ff9fca 20%, #ffd45c 20% 40%, #8fd65a 40% 60%, #86daf5 60% 80%, #bda2e6 80%
+  );
+  font-size: 1.5rem;
 }
 
 .pavilion-tile span {
-  font-size: 1rem;
+  font-size: 1.1rem;
 }
 
 .pavilion-tile.locked {
-  background-image: var(--gloss), linear-gradient(#dbe4e8, #c3d0d6);
-  box-shadow: 0 0 0 3px var(--edge);
-  animation: none;
+  --zone-color: #c8d0d8;
+  background-image: none;
 }
 
 /* ---------- Sky Pavilion ---------- */
@@ -347,24 +426,22 @@ button:focus-visible {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
+  gap: 22px;
 }
 
 .pavilion-friend {
+  position: relative;
   display: grid;
   justify-items: center;
-  width: 124px;
-  padding: 10px 4px;
-  border: 4px solid #ffffff;
-  border-radius: 28px;
-  background: linear-gradient(#ffffff, #cdeffc);
-  box-shadow: 0 0 0 3px var(--edge), var(--shadow);
+  width: 128px;
+  padding: 12px 8px 14px;
+  color: var(--ink);
   cursor: pointer;
   font: inherit;
 }
 
 .pavilion-friend:hover:enabled img {
-  animation: bounce 500ms ease-in-out infinite;
+  animation: bounce 500ms steps(2) infinite;
 }
 
 .pavilion-friend:disabled {
@@ -373,9 +450,9 @@ button:focus-visible {
 }
 
 .pavilion-friend.mew-found {
-  background: linear-gradient(#ffffff, #ffc4df);
-  box-shadow: 0 0 0 5px #ff8fc0, 0 0 30px 10px #ffc4df;
-  animation: bounce 600ms ease-in-out infinite;
+  --fill: #ffc4df;
+  --line: #e8433f;
+  animation: bounce 600ms steps(2) infinite;
 }
 
 /* The ending covers the whole screen. */
@@ -386,7 +463,9 @@ button:focus-visible {
   max-height: none;
   padding: 24px 16px;
   border: 0;
-  background: linear-gradient(#ffffff, #ffe3f0 35%, #c9effc);
+  background:
+    repeating-conic-gradient(rgba(255, 255, 255, 0.22) 0 25%, transparent 0 50%) 0 0 / 32px 32px
+    #ffc4df;
   color: var(--ink);
   text-align: center;
 }
@@ -396,7 +475,7 @@ button:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: safe center;
-  gap: 20px;
+  gap: 24px;
 }
 
 .ending h2,
@@ -405,16 +484,20 @@ button:focus-visible {
 }
 
 .ending h2 {
-  color: #147ca4;
-  font-size: clamp(2rem, 7vw, 3.4rem);
-  font-weight: 800;
-  line-height: 1.1;
+  color: #ffd02e;
+  font-size: 2.25rem;
+  -webkit-text-stroke: 8px var(--ink);
+  paint-order: stroke fill;
+  filter: drop-shadow(4px 4px 0 #e8433f);
+}
+
+.ending p {
+  font-size: 1.25rem;
 }
 
 .ending-prism {
   width: 110px;
-  filter: drop-shadow(0 0 16px #ffd45c);
-  animation: bounce 1.6s ease-in-out infinite;
+  animation: bounce 1.2s steps(2) infinite;
 }
 
 .ending-mew {
@@ -423,39 +506,59 @@ button:focus-visible {
 }
 
 /* ---------- Zone page ---------- */
+/* The frame is a text box with the scene inside it. */
 .scene-frame {
   position: relative;
+  padding: 8px;
 }
 
 .scene {
   position: relative;
   /* Keeps the depth numbers inside the scene, away from the rest of the page. */
   isolation: isolate;
-  height: 520px;
+  height: 504px;
   overflow: hidden;
-  border: 8px solid #ffffff;
-  border-radius: 36px;
-  background: linear-gradient(rgba(255, 255, 255, 0.6), transparent) var(--zone-color);
-  box-shadow: 0 0 0 4px var(--edge), var(--shadow);
+  background: var(--zone-color);
 }
 
-/* The message bubble at the top of the scene. */
+/* The dialogue box at the top of the scene. zone.js types the words into it. */
 .message {
   position: absolute;
-  top: 20px;
-  left: 50%;
+  top: 22px;
+  right: 24px;
+  left: 24px;
   z-index: 6;
-  width: max-content;
-  max-width: calc(100% - 24px);
-  margin: 0;
-  padding: 6px 20px;
-  border: 3px solid var(--sky);
-  border-radius: 24px;
-  background: #ffffff;
-  font-weight: 800;
-  text-align: center;
-  transform: translateX(-50%);
+  max-width: 600px;
+  min-height: 50px;
+  margin: 0 auto;
+  padding: 12px 40px 12px 20px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
   pointer-events: none;
+}
+
+/* The blinking arrow that shows up when the words are finished. */
+.message.finished::after {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  width: 8px;
+  height: 14px;
+  background: #e8433f;
+  clip-path: var(--arrow);
+  content: "";
+  rotate: 90deg;
+  animation: blink 800ms steps(1) infinite;
+}
+
+/* Hidden on screen, but screen readers can still read it. */
+.screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .pokemon-character {
@@ -465,7 +568,6 @@ button:focus-visible {
   min-width: 64px;
   padding: 0;
   border: 0;
-  border-radius: 20px;
   background: transparent;
   color: var(--ink);
   cursor: pointer;
@@ -505,31 +607,35 @@ button:focus-visible {
 
 .pokemon-character:hover img,
 .pokemon-character:focus-visible img {
-  animation: bounce 500ms ease-in-out infinite;
+  animation: bounce 500ms steps(2) infinite;
 }
 
+/* A small text box with a thinner outline. */
 .name-tag {
-  padding: 1px 12px;
-  border: 2px solid var(--sky);
-  border-radius: 999px;
-  background: #ffffff;
+  margin: 2px 2px 4px;
+  padding: 0 8px;
+  background: var(--cream);
+  box-shadow:
+    0 -2px 0 var(--ink),
+    0 2px 0 var(--ink),
+    -2px 0 0 var(--ink),
+    2px 0 0 var(--ink);
   color: var(--ink);
-  font-size: 0.9rem;
-  font-weight: 800;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
-/* The star on Pokémon that want a chase. */
+/* The star on Pokémon that want a chase. The picture covers the text star. */
 .challenge-star {
   position: absolute;
-  top: 12px;
-  right: -8px;
-  color: #ffc91f;
-  font-size: 2rem;
-  line-height: 1;
-  -webkit-text-stroke: 5px #ffffff;
-  paint-order: stroke fill;
-  filter: drop-shadow(0 2px 2px rgba(36, 81, 104, 0.6));
-  animation: twinkle 1.2s ease-in-out infinite;
+  top: 14px;
+  right: -12px;
+  width: 33px;
+  height: 33px;
+  background: url("images/star.svg") center / contain no-repeat;
+  color: transparent;
+  font-size: 0;
+  animation: twinkle 800ms steps(1) infinite;
 }
 
 /* During a chase, the target zips around and everyone else fades. */
@@ -558,20 +664,16 @@ button:focus-visible {
 .info-card {
   position: fixed;
   right: 0;
-  bottom: 16px;
+  bottom: 20px;
   left: 0;
   z-index: 20;
   display: flex;
   align-items: center;
   gap: 18px;
-  width: min(360px, calc(100% - 32px));
+  width: min(360px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 16px;
-  border: 5px solid var(--sky);
-  border-radius: 32px;
-  background: linear-gradient(#ffffff 50%, #e4f6fd);
-  box-shadow: var(--shadow);
-  animation: pop 350ms ease;
+  padding: 18px;
+  animation: pop 300ms steps(2);
 }
 
 .info-card[hidden] {
@@ -580,31 +682,33 @@ button:focus-visible {
 
 .info-card h2 {
   margin: 0;
-  font-weight: 800;
+  padding-right: 36px;
+  font-family: inherit;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.1;
 }
 
 .info-card p {
-  margin: 0 0 10px;
+  margin: 2px 0 12px;
   color: var(--ink-soft);
   text-transform: capitalize;
 }
 
 .close-button {
   position: absolute;
-  top: 10px;
-  right: 12px;
-  width: 36px;
-  height: 36px;
+  top: 16px;
+  right: 16px;
+  width: 30px;
+  height: 30px;
   padding: 0;
-  border: 3px solid var(--edge);
-  border-radius: 50%;
-  background: #ffffff;
-  color: var(--ink);
-  cursor: pointer;
-  font: inherit;
-  font-size: 1.3rem;
-  font-weight: 800;
+  font-size: 1.4rem;
   line-height: 1;
+}
+
+/* This button is too small to fit the arrow inside, so it goes beside it. */
+.close-button::before {
+  left: -17px;
 }
 
 /* ---------- Haunted Zone: a dark page with a flashlight ---------- */
@@ -639,33 +743,39 @@ body.zone-haunted,
   z-index: 6;
 }
 
-.zone-haunted .page-header h1,
-.zone-haunted .page-header p {
+/* A dark sign, so it does not light up the spooky page. */
+.zone-haunted .page-header {
+  --fill: #2c2148;
+  --line: #a39bc9;
   color: #e6ddff;
 }
 
 /* On a phone, dragging a finger here moves the light instead of the page. */
 .zone-haunted .scene {
-  border-color: #6c6296;
   touch-action: none;
 }
 
 /* ---------- Animations ---------- */
+/* These are used with steps(), so they jump between poses like old sprites. */
 @keyframes bounce {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  50% { transform: translateY(-8px); }
 }
 
 @keyframes pop {
-  0% { transform: scale(1); }
-  40% { transform: scale(1.08); }
-  70% { transform: scale(0.97); }
-  100% { transform: scale(1); }
+  0% { transform: translateY(16px); }
+  60% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
 }
 
 @keyframes twinkle {
-  0%, 100% { transform: scale(1) rotate(0); }
-  50% { transform: scale(1.25) rotate(18deg); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  60%, 100% { opacity: 0; }
 }
 
 /* Turn the bouncing off for people who ask their device for less motion. */
@@ -677,12 +787,52 @@ body.zone-haunted,
 
 /* ---------- Phones ---------- */
 @media (max-width: 600px) {
+  .game-title {
+    font-size: 24px;
+    -webkit-text-stroke-width: 5px;
+    filter: drop-shadow(4px 4px 0 #e8433f);
+  }
+
+  .game-title span {
+    font-size: 40px;
+    -webkit-text-stroke-width: 8px;
+  }
+
+  /* The top bar is two lines tall on a phone. */
+  .title-screen {
+    gap: 32px;
+    min-height: calc(100vh - 116px);
+  }
+
+  .page-header {
+    padding: 14px 18px;
+  }
+
+  .page-header h1 {
+    font-size: 1.25rem;
+  }
+
+  .ending h2 {
+    font-size: 1.5rem;
+  }
+
   .park-map {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
   }
 
   .zone {
-    min-height: 110px;
+    min-height: 100px;
+  }
+
+  .message {
+    top: 18px;
+    right: 18px;
+    left: 18px;
+    /* Room for two lines, so the box does not grow while it types. */
+    min-height: 66px;
+    padding: 10px 32px 10px 16px;
+    font-size: 1.1rem;
   }
 
   .pokemon-character img {
@@ -691,8 +841,8 @@ body.zone-haunted,
   }
 
   .name-tag {
-    padding: 0 8px;
-    font-size: 0.75rem;
+    padding: 0 5px;
+    font-size: 0.85rem;
   }
 
   .player-big .player-body {
@@ -700,8 +850,8 @@ body.zone-haunted,
   }
 
   .player-corner {
-    bottom: 10px;
-    left: 10px;
+    bottom: 12px;
+    left: 12px;
     width: 72px;
     height: 72px;
   }
