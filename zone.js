@@ -120,6 +120,9 @@ function befriend(pokemon) {
   if (addFriend(pokemon.details.id)) {
     showMessage(`${name} is now your friend!${getReward(piecesBefore)}`);
     showProgress();
+    if (hasTrophy()) {
+      trophyPanel.showModal();
+    }
   } else {
     showMessage(`Your browser could not save ${name}.`);
   }

@@ -182,6 +182,19 @@ h2 {
   width: 26px;
 }
 
+.trophy-badge {
+  width: 30px;
+}
+
+.trophy-badge[hidden] {
+  display: none;
+}
+
+.trophy-picture {
+  width: 120px;
+  animation: bounce 800ms steps(2) infinite;
+}
+
 .reset-button {
   padding-block: 4px;
   font-size: 0.9rem;

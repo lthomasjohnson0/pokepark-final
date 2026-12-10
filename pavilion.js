@@ -49,6 +49,9 @@ function revealMew(button, sprite, name, mew) {
   // Give the player a moment to see Mew before the ending.
   setTimeout(() => {
     document.querySelector("#ending-mew").src = getSprite(mew);
+    document.querySelector("#ending-goal").textContent = hasTrophy()
+      ? "You even befriended everyone in the park!"
+      : `You have ${friends.length} of ${countEveryone()} friends. Befriend everyone to win a trophy!`;
     ending.showModal();
   }, 2000);
 }

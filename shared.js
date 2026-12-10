@@ -70,6 +70,19 @@ function piecesNeeded() {
   return Object.keys(zones).length * PIECES_PER_ZONE;
 }
 
+// How many Pokémon there are to befriend in the whole park.
+function countEveryone() {
+  let total = 0;
+  Object.keys(zones).forEach((zoneName) => {
+    total += zones[zoneName].pokemon.length;
+  });
+  return total;
+}
+
+function hasTrophy() {
+  return Object.keys(zones).every((zoneName) => countFriendsIn(zoneName) === zones[zoneName].pokemon.length);
+}
+
 // "meadow" becomes "Meadow Zone".
 function getZoneTitle(zoneName) {
   return `${zoneName[0].toUpperCase()}${zoneName.slice(1)} Zone`;
@@ -125,6 +138,7 @@ function playCry(details) {
 document.body.insertAdjacentHTML("afterbegin", `
   <div class="top-bar">
     <p class="prism-count"><img src="images/prism.svg" alt=""> Prism pieces: <span id="prism-pieces"></span></p>
+    <img id="trophy-badge" class="trophy-badge" src="images/trophy.svg" alt="Best Friend trophy" hidden>
     <button id="friends-button" class="menu-button" type="button">Friend List</button>
     <button id="reset-button" class="reset-button" type="button">Reset progress</button>
   </div>
@@ -134,10 +148,17 @@ document.body.insertAdjacentHTML("afterbegin", `
     <p id="friends-note" role="status"></p>
     <ul id="friends-grid" class="friends-grid"></ul>
   </dialog>
+  <dialog id="trophy-panel" class="friends-panel" aria-labelledby="trophy-title">
+    <img class="trophy-picture" src="images/trophy.svg" alt="">
+    <h2 id="trophy-title">PokéPark Best Friend!</h2>
+    <p>You befriended every single Pokémon in the park. They will never forget you!</p>
+    <button id="close-trophy" class="menu-button" type="button">Hooray!</button>
+  </dialog>
 `);
 
 function showPrismPieces() {
   document.querySelector("#prism-pieces").textContent = `${countAllPieces()} / ${piecesNeeded()}`;
+  document.querySelector("#trophy-badge").hidden = !hasTrophy();
 }
 
 // The browser's Back button can show an old copy of a page, so load it fresh.
@@ -179,7 +200,10 @@ async function openFriendList() {
   try {
     const allDetails = await Promise.all(friends.map(fetchPokemon));
     friendsGrid.replaceChildren(...allDetails.map(makeFriendItem));
-    friendsNote.textContent = `Friends: ${friends.length}`;
+    await zonesReady;
+    friendsNote.textContent = hasTrophy()
+      ? `Friends: ${friends.length} / ${countEveryone()}. You befriended everyone!`
+      : `Friends: ${friends.length} / ${countEveryone()}. Befriend everyone to win a trophy!`;
   } catch (error) {
     friendsNote.textContent = `Unable to show your friends: ${error.message}`;
   }
@@ -187,6 +211,11 @@ async function openFriendList() {
 
 document.querySelector("#friends-button").addEventListener("click", openFriendList);
 document.querySelector("#close-friends").addEventListener("click", () => friendsPanel.close());
+
+// ---------- Trophy for befriending everyone ----------
+
+const trophyPanel = document.querySelector("#trophy-panel");
+document.querySelector("#close-trophy").addEventListener("click", () => trophyPanel.close());
 
 // ---------- Reset progress ----------
 
