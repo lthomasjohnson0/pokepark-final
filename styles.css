@@ -543,7 +543,15 @@ button:focus-visible {
   z-index: 1000 !important;
   opacity: 1;
   pointer-events: auto;
-  transition-duration: 450ms;
+  /* It slides for 0.8 seconds, then stands still until the next zip. */
+  transition-duration: 800ms;
+}
+
+/* An invisible area around the target, so a near miss still counts. */
+.chase-target::before {
+  position: absolute;
+  inset: -20px;
+  content: "";
 }
 
 /* The card floats at the bottom of the screen so it is always in view. */

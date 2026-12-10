@@ -1,7 +1,9 @@
 // Runs one zone page: the moving Pokémon, the info card, and the chase challenge.
 
 const CHASE_HITS = 3;
-const CHASE_SECONDS = 10;
+const CHASE_SECONDS = 15;
+// How long it waits between zips, in milliseconds. Bigger is easier.
+const CHASE_ZIP_TIME = 1800;
 
 const scene = document.querySelector("#scene");
 const message = document.querySelector("#message");
@@ -98,7 +100,7 @@ function befriend(pokemon) {
   showCard(pokemon);
 }
 
-// ---------- Chase challenge: click it 3 times in 10 seconds ----------
+// ---------- Chase challenge: click it 3 times in 15 seconds ----------
 
 function startChase(pokemon) {
   chase = { pokemon: pokemon, hits: 0, secondsLeft: CHASE_SECONDS, lastHit: 0 };
@@ -109,7 +111,7 @@ function startChase(pokemon) {
 
   showChaseScore();
   moveToRandomSpot(pokemon.character);
-  chase.zipTimer = setInterval(() => moveToRandomSpot(pokemon.character), 900);
+  chase.zipTimer = setInterval(() => moveToRandomSpot(pokemon.character), CHASE_ZIP_TIME);
   chase.countdown = setInterval(tickChase, 1000);
 }
 
