@@ -71,6 +71,23 @@
     ]
   },
   "iceberg": {
+    "sky": ["#8cc4ec", "#aad8f4", "#cdeafa"],
+    "horizon": 26,
+    "ground": "snowGround",
+    "scenery": [
+      { "piece": "iceCliff", "y": 28, "across": "all" },
+      { "piece": "frostedPine", "x": 8, "y": 48 },
+      { "piece": "frostedPine", "x": 18, "y": 42 },
+      { "piece": "frostedPine", "x": 91, "y": 46 },
+      { "piece": "frostedPine", "x": 96, "y": 82 },
+      { "piece": "iceBlock", "x": 34, "y": 42 },
+      { "piece": "iceBlock", "x": 41, "y": 45 },
+      { "piece": "iceBlock", "x": 75, "y": 70 },
+      { "piece": "snowPile", "x": 62, "y": 40 },
+      { "piece": "snowPile", "x": 12, "y": 84 },
+      { "piece": "snowPile", "x": 50, "y": 96 }
+    ],
+    "particles": { "piece": "snowflake", "count": 45, "motion": "falling" },
     "pokemon": [
       { "id": 131 },
       { "id": 362 },
