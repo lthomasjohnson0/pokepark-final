@@ -61,9 +61,50 @@ function showIsland(island) {
   }
 }
 
+// ---------- Mini-games ----------
+
+// A sign for one mini-game: its bonus Pokémon, its name, and the best score.
+async function addMiniGameSign(gameName) {
+  const miniGame = MINI_GAMES[gameName];
+  const won = friends.includes(miniGame.bonusId);
+
+  const sign = document.createElement("a");
+  sign.className = "mini-game-sign";
+  sign.href = miniGame.page;
+
+  const sprite = document.createElement("img");
+  sprite.alt = "";
+  // The bonus Pokémon is only a dark shape until you win it.
+  sprite.classList.toggle("hidden-shape", !won);
+
+  const title = document.createElement("span");
+  title.className = "mini-game-title";
+  title.textContent = miniGame.title;
+
+  const best = document.createElement("span");
+  best.textContent = `Best score: ${getBestScore(gameName)}`;
+
+  const prize = document.createElement("span");
+  prize.className = "mini-game-prize";
+  prize.textContent = won ? `Friends with ${miniGame.bonusName}!` : `${miniGame.goalText} for a bonus friend`;
+
+  sign.append(sprite, title, best, prize);
+  document.querySelector("#mini-game-list").append(sign);
+
+  const details = await fetchPokemon(miniGame.bonusId);
+  sprite.src = getSprite(details);
+}
+
+function showMiniGames() {
+  Object.keys(MINI_GAMES).forEach((gameName) => {
+    addMiniGameSign(gameName).catch((error) => console.error("Could not show the mini-game:", error));
+  });
+}
+
 async function drawMap() {
   setPicture(document.querySelector("#water"), "seaGround");
   drawSky();
+  showMiniGames();
 
   try {
     await zonesReady;

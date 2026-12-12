@@ -1885,6 +1885,49 @@ const SCENERY = {
 
 // ---------- Turning letters into a picture ----------
 
+// ---------- Mini-game pieces ----------
+// These fall from the sky in Berry Catch.
+
+SCENERY.berry = {
+  colors: { A: "#3d7a2e", B: "#6cc04a", C: "#1e3a78", D: "#4f8ef0", E: "#bfe0ff", F: "#3567c4" },
+  pixels: [
+    ".....AB.....",
+    "....ABBB....",
+    "....A.......",
+    "..CCCCCCC...",
+    ".CEEDDDDDC..",
+    "CEEDDDDDDDC.",
+    "CEDDDDDDDDC.",
+    "CDDDDDDDDFC.",
+    "CDDDDDDDFFC.",
+    ".CDDDDDFFC..",
+    "..CFFFFFC...",
+    "...CCCCC....",
+  ],
+};
+
+// The same shape as the berry, in gold. It is worth more points.
+SCENERY.goldBerry = {
+  colors: { A: "#3d7a2e", B: "#6cc04a", C: "#8a5a10", D: "#ffd02e", E: "#fff6b8", F: "#e0a020" },
+  pixels: SCENERY.berry.pixels,
+};
+
+SCENERY.fallingRock = {
+  colors: { A: "#4b4f5c", B: "#c9d0d8", C: "#979eac", D: "#6f7584" },
+  pixels: [
+    "....AAAA....",
+    "..AABBBCAA..",
+    ".ABBBBBBCCA.",
+    ".ABBBBBCCDA.",
+    "ACBBBBCCDDDA",
+    "ACCBBCCCDDDA",
+    "ACCCCCCDDDDA",
+    ".ACCCCCDDDA.",
+    ".AACCDDDDAA.",
+    "...AAAAAA...",
+  ],
+};
+
 const finishedPictures = {};
 
 function getPicture(name) {

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who's That Shadow? | PokéPark Adventure</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="shared.js" defer></script>
+  <script src="js/dialogue.js" defer></script>
+  <script src="js/minigame.js" defer></script>
+  <script src="silhouette.js" defer></script>
+</head>
+<body data-game="silhouette">
+  <main class="page game-page">
+    <a class="back-link" href="map.html">&larr; Back to the park map</a>
+    <header class="page-header">
+      <h1>Who's That Shadow?</h1>
+      <p id="game-goal"></p>
+      <p id="game-best" class="zone-progress"></p>
+    </header>
+
+    <div class="scene-frame game-frame">
+      <div id="message" class="message">
+        <!-- The typed words are for looking at. Screen readers get the whole sentence at once. -->
+        <span id="typed-message" aria-hidden="true">Can you name every Pokémon from its shadow?</span>
+        <span id="spoken-message" class="screen-reader-text" role="status"></span>
+      </div>
+      <div class="shadow-stage">
+        <img id="shadow-sprite" class="shadow-sprite hidden-shape" alt="" hidden>
+      </div>
+      <p id="shadow-score" class="game-hud">10 shadows. Pick the right name for each one!</p>
+    </div>
+
+    <div id="shadow-choices" class="shadow-choices" hidden></div>
+    <div class="game-start">
+      <button id="start-game" class="start-button" type="button">Start</button>
+    </div>
+
+    <dialog id="results" class="friends-panel results-panel" aria-labelledby="results-title">
+      <h2 id="results-title"></h2>
+      <p id="results-score" class="results-score"></p>
+      <p id="results-best"></p>
+      <img id="results-bonus-sprite" class="results-bonus" alt="">
+      <p id="results-bonus-text"></p>
+      <div class="results-buttons">
+        <button id="play-again" class="menu-button" type="button">Play again</button>
+        <a class="back-link" href="map.html">Park map</a>
+      </div>
+    </dialog>
+
+    <div class="player player-corner">
+      <div class="player-body">
+        <img class="player-sprite" alt="Pikachu, the player, wearing a cap">
+      </div>
+    </div>
+  </main>
+</body>
+</html>

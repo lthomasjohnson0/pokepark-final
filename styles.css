@@ -51,6 +51,7 @@ h2 {
 .scene-frame,
 .player-big,
 .player-corner,
+.mini-game-sign,
 .guide-button,
 .guide-bubble,
 .pavilion-friend,
@@ -1281,6 +1282,241 @@ body.zone-haunted,
   touch-action: pan-y;
 }
 
+/* ---------- Mini-games ---------- */
+/* A Pokémon you have not met yet is only a dark shape. */
+.hidden-shape {
+  filter: brightness(0);
+}
+
+/* The heading looks like the logo on the start screen, but smaller. */
+.mini-games {
+  margin-top: 56px;
+  text-align: center;
+}
+
+.mini-games-title {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 1.75rem;
+  -webkit-text-stroke: 4px var(--ink);
+  paint-order: stroke fill;
+  filter: drop-shadow(4px 4px 0 #e8433f);
+}
+
+.mini-games-help {
+  margin: 0 0 22px;
+  font-weight: 600;
+}
+
+.mini-game-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+}
+
+.mini-game-sign {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 250px;
+  padding: 18px 16px 20px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.mini-game-sign img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.mini-game-sign:is(:hover, :focus-visible) img {
+  animation: bounce 500ms steps(2) infinite;
+}
+
+.mini-game-sign:focus-visible {
+  outline: 4px solid #e8433f;
+  outline-offset: 6px;
+}
+
+.mini-game-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.mini-game-prize {
+  color: #c4302b;
+  font-weight: 600;
+}
+
+/* Hidden things on the game pages, like the Start button during a game. */
+.game-page [hidden] {
+  display: none;
+}
+
+.game-hud {
+  margin: 0;
+  padding: 10px 14px 4px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: center;
+  white-space: pre-wrap;
+}
+
+.game-start {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.message.out-of-the-way {
+  visibility: hidden;
+}
+
+/* Who's That Shadow? */
+.shadow-stage {
+  display: grid;
+  place-items: center;
+  height: 380px;
+  padding-top: 80px;
+  background: linear-gradient(#9adcf8 72%, #94d873 72%);
+}
+
+.shadow-sprite {
+  height: 220px;
+  image-rendering: pixelated;
+}
+
+.shadow-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+  max-width: 560px;
+  margin: 28px auto 0;
+}
+
+.shadow-choices .menu-button {
+  padding: 12px 18px 12px 30px;
+  font-size: 1.2rem;
+}
+
+/* After a pick: the right name turns green, and a wrong pick turns red. */
+.menu-button.right-answer {
+  --button: #7ed867;
+  color: var(--ink);
+}
+
+.menu-button.wrong-answer {
+  --button: #ff8a7a;
+  color: var(--ink);
+}
+
+/* Berry Catch */
+.arena {
+  --pixel: 3px;
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+  background: linear-gradient(#58b4f0 0 25%, #78c8f6 25% 50%, #9cdafa 50% 75%, #c4ecfd 75%);
+  /* Dragging a finger moves Pikachu instead of scrolling the page. */
+  touch-action: none;
+  user-select: none;
+}
+
+.arena-hills {
+  position: absolute;
+  right: 0;
+  bottom: 60px;
+  left: 0;
+  height: calc(var(--pixel) * 18);
+  background-repeat: repeat-x;
+}
+
+.arena-grass {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 60px;
+}
+
+.catcher {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  z-index: 3;
+}
+
+.catcher .player-body {
+  width: 96px;
+}
+
+/* Pikachu blinks after a rock hits. */
+.catcher.hurt {
+  animation: hurt-blink 600ms steps(1);
+}
+
+@keyframes hurt-blink {
+  0%, 50% { opacity: 0.25; }
+  25%, 75% { opacity: 1; }
+}
+
+.falling-thing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  will-change: transform;
+}
+
+.score-pop {
+  position: absolute;
+  z-index: 4;
+  translate: -50% 0;
+  color: #ffffff;
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 0.9rem;
+  -webkit-text-stroke: 4px var(--ink);
+  paint-order: stroke fill;
+  animation: float-up 700ms steps(4) forwards;
+}
+
+@keyframes float-up {
+  to { transform: translateY(-36px); opacity: 0; }
+}
+
+/* The panel at the end of a game. */
+.results-panel {
+  width: min(440px, calc(100% - 40px));
+}
+
+.results-score {
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 1.3rem;
+}
+
+.results-bonus {
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.results-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 24px;
+  margin-top: 18px;
+}
+
+.results-buttons .back-link {
+  margin-bottom: 0;
+}
+
 /* ---------- Animations ---------- */
 /* These are used with steps(), so they jump between poses like old sprites. */
 @keyframes bounce {
@@ -1503,5 +1739,29 @@ body.zone-haunted,
 
   .guide-bubble::before {
     right: 30px;
+  }
+}
+
+/* ---------- Mini-games on phones ---------- */
+@media (max-width: 600px) {
+  .shadow-stage {
+    height: 300px;
+  }
+
+  .shadow-sprite {
+    height: 160px;
+  }
+
+  .shadow-choices {
+    gap: 14px;
+  }
+
+  .shadow-choices .menu-button {
+    padding: 10px 10px 10px 26px;
+    font-size: 1rem;
+  }
+
+  .arena {
+    height: 400px;
   }
 }

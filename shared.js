@@ -73,9 +73,10 @@ function piecesNeeded() {
   return Object.keys(zones).length * PIECES_PER_ZONE;
 }
 
-// How many Pokémon there are to befriend in the whole park.
+// How many Pokémon there are to befriend in the whole park, counting the
+// bonus friends from the mini-games.
 function countEveryone() {
-  let total = 0;
+  let total = Object.keys(MINI_GAMES).length;
   Object.keys(zones).forEach((zoneName) => {
     total += zones[zoneName].pokemon.length;
   });
@@ -83,7 +84,60 @@ function countEveryone() {
 }
 
 function hasTrophy() {
-  return Object.keys(zones).every((zoneName) => countFriendsIn(zoneName) === zones[zoneName].pokemon.length);
+  const everyZone = Object.keys(zones).every((zoneName) => countFriendsIn(zoneName) === zones[zoneName].pokemon.length);
+  const everyBonus = Object.values(MINI_GAMES).every((game) => friends.includes(game.bonusId));
+  return everyZone && everyBonus;
+}
+
+// ---------- Mini-games ----------
+
+// Reach a mini-game's goal to befriend its bonus Pokémon, who lives in no zone.
+const MINI_GAMES = {
+  silhouette: {
+    title: "Who's That Shadow?",
+    page: "silhouette.html",
+    bonusId: 132,
+    bonusName: "Ditto",
+    goal: 8,
+    goalText: "Get 8 right",
+  },
+  berries: {
+    title: "Berry Catch",
+    page: "berries.html",
+    bonusId: 213,
+    bonusName: "Shuckle",
+    goal: 25,
+    goalText: "Score 25 points",
+  },
+};
+
+const BEST_SCORES_KEY = "pokepark-best-scores";
+
+// The best scores are saved like { "silhouette": 7, "berries": 31 }.
+function loadBestScores() {
+  try {
+    return JSON.parse(localStorage.getItem(BEST_SCORES_KEY)) || {};
+  } catch (error) {
+    console.error("Could not read the best scores:", error);
+    return {};
+  }
+}
+
+function getBestScore(gameName) {
+  return loadBestScores()[gameName] || 0;
+}
+
+// Returns true if this score beat the old best.
+function saveBestScore(gameName, score) {
+  if (score <= getBestScore(gameName)) {
+    return false;
+  }
+  try {
+    localStorage.setItem(BEST_SCORES_KEY, JSON.stringify({ ...loadBestScores(), [gameName]: score }));
+  } catch (error) {
+    console.error("Could not save the best score:", error);
+  }
+  return true;
 }
 
 // "meadow" becomes "Meadow Zone".
@@ -227,6 +281,7 @@ function resetProgress() {
     localStorage.removeItem(FRIENDS_KEY);
     // Starting over means the zone guides explain everything again.
     localStorage.removeItem("pokepark-guides-seen");
+    localStorage.removeItem(BEST_SCORES_KEY);
     location.href = "map.html";
   }
 }

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Berry Catch | PokéPark Adventure</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="shared.js" defer></script>
+  <script src="js/scenery.js" defer></script>
+  <script src="js/dialogue.js" defer></script>
+  <script src="js/minigame.js" defer></script>
+  <script src="berries.js" defer></script>
+</head>
+<body data-game="berries">
+  <main class="page game-page">
+    <a class="back-link" href="map.html">&larr; Back to the park map</a>
+    <header class="page-header">
+      <h1>Berry Catch</h1>
+      <p id="game-goal"></p>
+      <p id="game-best" class="zone-progress"></p>
+    </header>
+
+    <div class="scene-frame game-frame">
+      <div id="message" class="message">
+        <!-- The typed words are for looking at. Screen readers get the whole sentence at once. -->
+        <span id="typed-message" aria-hidden="true">Catch the berries and dodge the rocks!</span>
+        <span id="spoken-message" class="screen-reader-text" role="status"></span>
+      </div>
+      <!-- berries.js drops the berries and rocks in here. -->
+      <div id="arena" class="arena">
+        <div id="arena-hills" class="arena-hills"></div>
+        <div id="arena-grass" class="arena-grass"></div>
+        <div id="catcher" class="player catcher">
+          <div class="player-body">
+            <img class="player-sprite" alt="Pikachu">
+          </div>
+        </div>
+      </div>
+      <p id="berry-hud" class="game-hud">Arrow keys or A and D to run. You can also drag or point.</p>
+    </div>
+
+    <div class="game-start">
+      <button id="start-game" class="start-button" type="button">Start</button>
+    </div>
+
+    <dialog id="results" class="friends-panel results-panel" aria-labelledby="results-title">
+      <h2 id="results-title"></h2>
+      <p id="results-score" class="results-score"></p>
+      <p id="results-best"></p>
+      <img id="results-bonus-sprite" class="results-bonus" alt="">
+      <p id="results-bonus-text"></p>
+      <div class="results-buttons">
+        <button id="play-again" class="menu-button" type="button">Play again</button>
+        <a class="back-link" href="map.html">Park map</a>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>
