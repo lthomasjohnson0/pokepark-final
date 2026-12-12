@@ -3,6 +3,7 @@
     "sky": ["#58b4f0", "#78c8f6", "#9cdafa", "#c4ecfd"],
     "horizon": 27,
     "ground": "grassGround",
+    "guide": {"id": 16, "hello": "This is the Meadow Zone, where every adventure begins. The Pokémon here are super friendly!"},
     "scenery": [
       { "piece": "cloud", "x": 14, "y": 10 },
       { "piece": "cloud", "x": 84, "y": 13 },
@@ -50,6 +51,7 @@
     "sky": ["#4fb4f4", "#7accf8", "#a8e2fb", "#c4ecfd"],
     "horizon": 26,
     "ground": "sandGround",
+    "guide": {"id": 341, "hello": "Welcome to the Beach Zone! Watch your step. The sand gets everywhere!"},
     "scenery": [
       { "piece": "water", "y": 27, "across": "all" },
       { "piece": "foam", "y": 30, "across": "all" },
@@ -88,6 +90,7 @@
     "sky": ["#8cc4ec", "#aad8f4", "#cdeafa"],
     "horizon": 26,
     "ground": "snowGround",
+    "guide": {"id": 361, "hello": "Brrr! This is the Iceberg Zone. Keep moving and you will stay nice and warm."},
     "scenery": [
       { "piece": "iceCliff", "y": 28, "across": "all" },
       { "piece": "frostedPine", "x": 8, "y": 48 },
@@ -125,6 +128,7 @@
     "sky": ["#14131f", "#1d1c2c"],
     "horizon": 26,
     "ground": "stoneGround",
+    "guide": {"id": 95, "hello": "You made it to the Cavern Zone. Shiny crystals light the way down here."},
     "scenery": [
       { "piece": "stoneWall", "y": 28, "across": "all" },
       { "piece": "blueCrystal", "x": 10, "y": 44 },
@@ -161,6 +165,7 @@
     "sky": ["#3a0a12", "#5e1418", "#8e2418"],
     "horizon": 24,
     "ground": "lavaGround",
+    "guide": {"id": 218, "hello": "Welcome to the Lava Zone! It is toasty in here, so stay away from the glowing cracks."},
     "scenery": [
       { "piece": "lavaWall", "y": 27, "across": "all" },
       { "piece": "lavaCrack", "x": 20, "y": 52 },
@@ -198,6 +203,7 @@
     "sky": ["#1a1030", "#2a1a48", "#3d2860", "#553878"],
     "horizon": 40,
     "ground": "hauntedGround",
+    "guide": {"id": 353, "hello": "Hee hee... welcome to the Haunted Zone. It is very dark in here!", "tip": "Move your mouse, or drag your finger, to shine your flashlight. Some Pokémon are hiding in the dark!"},
     "scenery": [
       { "piece": "mansion", "x": 50, "y": 51 },
       { "piece": "deadTree", "x": 13, "y": 54 },
@@ -232,6 +238,7 @@
     "sky": ["#8a4f9c", "#d0608a", "#f58a66", "#ffb45e", "#ffdc8a"],
     "horizon": 27,
     "ground": "graniteGround",
+    "guide": {"id": 343, "hello": "This is the Granite Zone. These old ruins have stood here for a very, very long time."},
     "scenery": [
       { "piece": "settingSun", "x": 70, "y": 25 },
       { "piece": "mesas", "y": 29, "across": "all" },
@@ -266,6 +273,7 @@
     "sky": ["#6cc4f6", "#94d8fa", "#c0ecfd"],
     "horizon": 24,
     "ground": "flowerGround",
+    "guide": {"id": 315, "hello": "Welcome to the Flower Zone, the last zone before the Sky Pavilion. Smell those flowers!"},
     "scenery": [
       { "piece": "cloud", "x": 20, "y": 12 },
       { "piece": "cloud", "x": 80, "y": 10 },

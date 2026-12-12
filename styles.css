@@ -51,6 +51,8 @@ h2 {
 .scene-frame,
 .player-big,
 .player-corner,
+.guide-button,
+.guide-bubble,
 .pavilion-friend,
 .park-map,
 .zone-sign {
@@ -513,6 +515,105 @@ h2 {
   animation: pop 400ms steps(2);
 }
 
+/* ---------- Zone guide (bottom right corner) ---------- */
+.zone-guide[hidden],
+.guide-bubble[hidden] {
+  display: none;
+}
+
+/* The same corner box as Pikachu's, but it is a button you can click. */
+.guide-button {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 100px;
+  padding: 6px;
+  background-image: linear-gradient(#9adcf8 70%, #94d873 70%);
+  background-clip: content-box;
+  cursor: pointer;
+}
+
+.guide-button img {
+  max-width: 76px;
+  max-height: 76px;
+  image-rendering: pixelated;
+}
+
+.guide-button:hover img,
+.guide-button:focus-visible img,
+.has-news .guide-button img {
+  animation: bounce 500ms steps(2) infinite;
+}
+
+.guide-button:focus-visible {
+  outline: 4px solid #e8433f;
+  outline-offset: 4px;
+}
+
+/* A little "!" while the guide has something to say. */
+.has-news .guide-button::after {
+  position: absolute;
+  top: -14px;
+  right: -8px;
+  padding: 0 7px;
+  background: #ffd02e;
+  box-shadow:
+    0 -3px 0 var(--ink),
+    0 3px 0 var(--ink),
+    -3px 0 0 var(--ink),
+    3px 0 0 var(--ink);
+  color: var(--ink);
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  content: "!";
+}
+
+/* The speech bubble sits just above the guide. */
+.guide-bubble {
+  position: fixed;
+  right: 18px;
+  bottom: 136px;
+  z-index: 15;
+  width: min(340px, calc(100% - 36px));
+  padding: 16px 20px 18px;
+  text-align: left;
+  animation: pop 300ms steps(2);
+}
+
+/* The little tail that points down at the guide. */
+.guide-bubble::before {
+  position: absolute;
+  right: 42px;
+  bottom: -18px;
+  width: 16px;
+  height: 14px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  content: "";
+}
+
+.guide-name {
+  margin: 0 36px 6px 0;
+  color: #e8433f;
+  font-weight: 600;
+}
+
+.guide-words {
+  min-height: 4.2em;
+  margin: 0 0 14px;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.guide-bubble .menu-button {
+  float: right;
+}
+
 /* ---------- Page layout ---------- */
 .page {
   width: min(900px, calc(100% - 32px));
@@ -905,6 +1006,33 @@ h2 {
   transform: translate(-50%, -100%);
   /* z-index slides along with top, so depth stays right while it walks. */
   transition: left 2.5s ease-in-out, top 2.5s ease-in-out, z-index 2.5s ease-in-out;
+}
+
+/* On a big screen the zone is wider, but never taller than the window. */
+.zone-page {
+  width: min(1240px, calc(100% - 32px), calc((100vh - 60px) * 884 / 504 + 16px));
+}
+
+@media (min-width: 901px) {
+  /* The scene's width decides how big everything inside it is drawn. */
+  .zone-page .scene-frame {
+    container-type: inline-size;
+  }
+
+  /* The zones were laid out on a scene 884 pixels wide with 3 pixel art pixels.
+     Growing the art pixels along with the scene zooms the whole zone in, so the
+     paths and trees stay exactly where they belong. */
+  .zone-page .scene {
+    --pixel: calc(100cqw * 3 / 884);
+    height: auto;
+    aspect-ratio: 884 / 504;
+  }
+
+  /* The Pokémon grow by the same amount as the scenery. */
+  .zone-page .pokemon-character img {
+    width: calc(var(--sprite-width, 44) * var(--pixel) * 2 / 3);
+    max-width: calc(var(--pixel) * 130 / 3);
+  }
 }
 
 /* Hidden until zone.js has found everyone a spot. */
@@ -1353,5 +1481,27 @@ body.zone-haunted,
 
   .player-corner .player-body {
     width: 50px;
+  }
+
+  .guide-button {
+    right: 12px;
+    bottom: 12px;
+    width: 72px;
+    height: 72px;
+  }
+
+  .guide-button img {
+    max-width: 54px;
+    max-height: 54px;
+  }
+
+  .guide-bubble {
+    right: 12px;
+    bottom: 104px;
+    width: calc(100% - 24px);
+  }
+
+  .guide-bubble::before {
+    right: 30px;
   }
 }

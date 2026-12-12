@@ -225,6 +225,8 @@ document.querySelector("#close-trophy").addEventListener("click", () => trophyPa
 function resetProgress() {
   if (confirm("Say goodbye to all your friends and start over?")) {
     localStorage.removeItem(FRIENDS_KEY);
+    // Starting over means the zone guides explain everything again.
+    localStorage.removeItem("pokepark-guides-seen");
     location.href = "map.html";
   }
 }

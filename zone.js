@@ -418,6 +418,7 @@ async function loadZone() {
 
     showMessage(`${entries.length} Pokémon are playing here!`);
     setInterval(moveEveryone, 3000);
+    startGuide(zoneName);
   } catch (error) {
     showMessage(`Unable to load this zone: ${error.message}`);
   }
