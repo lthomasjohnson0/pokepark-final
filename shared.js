@@ -2,6 +2,9 @@
 
 // The player is Pikachu (number 25), so Pikachu can never be befriended.
 const PLAYER_ID = 25;
+// The avatar uses the Pikachu that wears a cap. The cap is part of the animated
+// sprite, so it bounces along with Pikachu.
+const PLAYER_SPRITE_ID = 10148;
 const FRIENDS_KEY = "pokepark-friends";
 // The first 2 friends in each zone give you a Sky Prism piece, and open the next zone.
 const PIECES_PER_ZONE = 2;
@@ -232,10 +235,10 @@ document.querySelector("#reset-button").addEventListener("click", resetProgress)
 
 async function loadPlayer() {
   try {
-    const pikachu = await fetchPokemon(PLAYER_ID);
+    const pikachu = await fetchPokemon(PLAYER_SPRITE_ID);
     document.querySelectorAll(".player").forEach((player) => {
       const sprite = player.querySelector(".player-sprite");
-      // The avatar stays hidden until the sprite loads, so the hat never floats alone.
+      // The avatar stays hidden until the sprite loads, so its box is never empty.
       sprite.addEventListener("load", () => player.classList.add("player-ready"));
       sprite.src = getSprite(pikachu);
     });

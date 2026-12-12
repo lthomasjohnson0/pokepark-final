@@ -6,19 +6,31 @@
   <title>PokéPark Adventure</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="scenery.css">
   <script src="shared.js" defer></script>
+  <script src="js/scenery.js" defer></script>
+  <script src="title.js" defer></script>
 </head>
-<!-- The top bar stays hidden until the player gets to the park map. -->
 <body class="before-park">
   <main class="title-screen">
+    <!-- title.js draws the meadow and the Pokémon walking across it. -->
+    <div id="title-backdrop" class="title-backdrop" aria-hidden="true">
+      <div id="title-clouds" class="title-clouds"></div>
+      <div id="title-hills" class="title-hills"></div>
+      <div id="title-grass" class="title-grass"></div>
+      <div id="title-parade" class="title-parade"></div>
+    </div>
+
     <h1 class="game-title"><span>PokéPark</span> Adventure</h1>
+    <p class="title-tagline">Make friends and put the Sky Prism back together!</p>
     <div class="player player-big">
       <div class="player-body">
-        <img class="player-sprite" alt="Pikachu, the player, wearing a hat">
-        <img class="player-hat" src="images/hat.svg" alt="">
+        <img class="player-sprite" alt="Pikachu, the player, wearing a cap">
       </div>
     </div>
     <a class="start-button" href="story.html">Press Start</a>
+
+    <button id="music-button" class="music-button" type="button" aria-pressed="false">Music: Off</button>
   </main>
 </body>
 </html>
