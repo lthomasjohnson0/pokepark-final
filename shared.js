@@ -194,6 +194,7 @@ function playCry(details) {
 // Every page gets the same bar and panel, so they are added here once.
 document.body.insertAdjacentHTML("afterbegin", `
   <div class="top-bar">
+    <a class="site-logo" href="index.html" aria-label="PokéPark start screen"><img src="images/logo.svg" alt=""> PokéPark</a>
     <p class="prism-count"><img src="images/prism.svg" alt=""> Prism pieces: <span id="prism-pieces"></span></p>
     <img id="trophy-badge" class="trophy-badge" src="images/trophy.svg" alt="Best Friend trophy" hidden>
     <button id="friends-button" class="menu-button" type="button">Friend List</button>

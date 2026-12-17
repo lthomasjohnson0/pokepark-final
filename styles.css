@@ -198,9 +198,50 @@ h2 {
   padding: 14px 16px;
 }
 
-/* The start screen and the story do not show the bar. */
+/* The logo: the picture, and the name in the same style as the big title. */
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffd02e;
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 1rem;
+  text-decoration: none;
+  -webkit-text-stroke: 4px var(--ink);
+  paint-order: stroke fill;
+}
+
+/* The art is 32 pixels wide, so this size keeps every pixel sharp. */
+.site-logo img {
+  width: 32px;
+  height: 32px;
+}
+
+.site-logo:focus-visible {
+  outline: 4px solid #e8433f;
+  outline-offset: 4px;
+}
+
+/* The start screen and the story only show the logo, with no box around it. */
 .before-park .top-bar {
+  justify-content: flex-start;
+  min-height: 0;
+  margin: 0;
+  padding: 16px 16px 0;
+  background: none;
+  box-shadow: none;
+}
+
+.before-park .top-bar > :not(.site-logo) {
   display: none;
+}
+
+/* On the start screen it floats over the sky, across from the music button. */
+.before-park .top-bar:has(~ .title-screen) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
 }
 
 .prism-count {
